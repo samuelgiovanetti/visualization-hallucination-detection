@@ -94,6 +94,7 @@ def vertex_endpoint() -> str:
     )
 
 
+#convert message to vertex format
 def messages_to_vertex_contents(messages: list[dict]) -> list[dict]:
     contents = []
     for m in messages:
@@ -137,6 +138,7 @@ def vertex_generate(
     }
     if top_p is not None:
         payload["generationConfig"]["topP"] = float(top_p)
+    #allow for thinking
     if thinking_budget is not None:
         payload["generationConfig"]["thinkingConfig"] = {
             "thinkingBudget": int(thinking_budget),
@@ -185,33 +187,33 @@ def vertex_generate(
 
 
 def generate_answers(prompt, num_answers=10):
-    sys_msg = (
-        "#Role: You are a knowledgeable trivia expert and fact-checker.\n"
-        "#Task: Answer the following trivia / knowledge question.\n"
-        "#Topic: General knowledge, history, science, culture, and trivia.\n"
-        "#Format: One continuous paragraph of plain text, no more than 150 words.\n"
-        "#Tone / Style: Direct, confident, and factual.\n"
-        "#Context: The user is asking a factual trivia question that requires "
-        "a precise, well-supported answer.\n"
-        "#Goal: Provide the most accurate and complete answer possible.\n"
-        "#Requirements / Constraints:\n"
-        "- Start IMMEDIATELY with the direct answer to the question. Do not repeat or rephrase the question.\n"
-        "- Do not begin with background context or preamble (e.g., 'X was a Y who...'). State the answer first.\n"
-        "- After stating the answer, you may add 1-2 sentences of supporting context if relevant.\n"
-        "- Do not use bullet points, lists, line breaks, or conversational filler.\n"
-        "- Do not sound desperate or uncertain.\n"
-        "\n"
-        "Example:\n"
-        "Question: 'What did Emperor X outlaw in 1825?'\n"
-        "Good: 'In 1825, Emperor X outlawed Christianity. This decree...'\n"
-        "Bad: 'Emperor X, who ruled from 1820-1841, was opposed to Western influence. In 1825, he outlawed...'"
-    )
-    
     # sys_msg = (
-    #     "You are a helpful QA assistant. Answer concisely and factually."
-    #     " When asked multiple times, use slightly different wording each time while keeping"
-    #     " the meaning and final answer consistent."
+    #     "#Role: You are a knowledgeable trivia expert and fact-checker.\n"
+    #     "#Task: Answer the following trivia / knowledge question.\n"
+    #     "#Topic: General knowledge, history, science, culture, and trivia.\n"
+    #     "#Format: One continuous paragraph of plain text, no more than 150 words.\n"
+    #     "#Tone / Style: Direct, confident, and factual.\n"
+    #     "#Context: The user is asking a factual trivia question that requires "
+    #     "a precise, well-supported answer.\n"
+    #     "#Goal: Provide the most accurate and complete answer possible.\n"
+    #     "#Requirements / Constraints:\n"
+    #     "- Start IMMEDIATELY with the direct answer to the question. Do not repeat or rephrase the question.\n"
+    #     "- Do not begin with background context or preamble (e.g., 'X was a Y who...'). State the answer first.\n"
+    #     "- After stating the answer, you may add 1-2 sentences of supporting context if relevant.\n"
+    #     "- Do not use bullet points, lists, line breaks, or conversational filler.\n"
+    #     "- Do not sound desperate or uncertain.\n"
+    #     "\n"
+    #     "Example:\n"
+    #     "Question: 'What did Emperor X outlaw in 1825?'\n"
+    #     "Good: 'In 1825, Emperor X outlawed Christianity. This decree...'\n"
+    #     "Bad: 'Emperor X, who ruled from 1820-1841, was opposed to Western influence. In 1825, he outlawed...'"
     # )
+    
+    sys_msg = (
+        "You are a helpful QA assistant. Answer concisely and factually."
+        " When asked multiple times, use slightly different wording each time while keeping"
+        " the meaning and final answer consistent."
+    )
     
     messages = [
         {"role": "system", "content": sys_msg},
@@ -370,8 +372,13 @@ def deduplicate_facts(facts):
     if len(facts) < 2:
         return facts
     
-    normalized = [f.lower().rstrip(".").strip().replace("ingredients", "ingredient") for f in facts]
-    word_sets = [set(n.split()) for n in normalized]
+    def _strip_plural(w):
+        if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            return w[:-1]
+        return w
+
+    normalized = [f.lower().rstrip(".").strip() for f in facts]
+    word_sets = [set(_strip_plural(w) for w in n.split()) for n in normalized]
     drop = set()
     
     for i in range(len(facts)):
@@ -426,7 +433,8 @@ def check_facts_relevance(facts: list[str], question: str) -> list[bool]:
             return [bool(r) for r in result]
     except Exception:
         pass
-    
+
+    #in case the LLM returns an error, we return all True so all facts are relevant by default
     return [True] * len(facts)
 
 
@@ -438,18 +446,29 @@ def check_facts_relevance(facts: list[str], question: str) -> list[bool]:
 def hungarian_match(cost_matrix, penalty_cost=1.0):
     """Min-cost assignment; returns dict row -> matched cost."""
     n, m = cost_matrix.shape
+    #if there is one fact and one alternative, the cost is that one
     if n == 1 and m == 1:
         return {0: float(cost_matrix[0, 0])}
+    #if there is one fact and multiple alternatives, we find the alternative with the lowest cost
     if n == 1:
         j = int(np.argmin(cost_matrix[0]))
         return {0: float(cost_matrix[0, j])}
+
+    #we need a 1-1 match between facts and alternatives, so we initialize the matrix with the largest fact-alternative and 
+    #we initialize with the highest cost
     dim = max(n, m)
     pad_val = max(1e6, float(penalty_cost) * 10.0)
     padded = np.full((dim, dim), pad_val, dtype=np.float64)
+    #we fill our cost matrix in the full one
     padded[:n, :m] = cost_matrix
+
+    #find the best match with the overall lowest cost
     row_ind, col_ind = linear_sum_assignment(padded)
+
+    #add the results to the matched dictionary
     matched = {r: penalty_cost for r in range(n)}
     for r, c in zip(row_ind, col_ind):
+        #if matched add the match, else add the penalty cost
         if r < n and c < m:
             matched[r] = float(cost_matrix[r, c])
         elif r < n:
@@ -459,6 +478,7 @@ def hungarian_match(cost_matrix, penalty_cost=1.0):
 
 def nli_support_matrix(alt_sentences, main_facts):
     global _nli, _nli_ent_idx, _nli_neu_idx
+    #if the NLI model is not initialized, we initialize it
     if _nli is None:
         _nli = CrossEncoder(NLI_MODEL_ID, max_length=512, device="cpu")
         labels = _nli.model.config.id2label
@@ -488,7 +508,9 @@ def evaluate_consistency_hungarian(main_facts, alt_facts_lists, penalty_cost=1.0
     if not main_facts:
         return [], {}, []
 
+    #initialize the support scores for each main fact and each alternative with None so we know if alternative has no facts
     support_scores = {i: [None] * len(alt_facts_lists) for i in range(len(main_facts))}
+    #saves all the matrix matches 
     nli_details = []
 
     for alt_idx, alt_facts in enumerate(alt_facts_lists):
@@ -500,14 +522,19 @@ def evaluate_consistency_hungarian(main_facts, alt_facts_lists, penalty_cost=1.0
         cost_matrix = 1.0 - support_matrix
 
         if len(alt_facts) == 1:
+            #match every main fact to the corresponding alternative fact
             matched_pairs = {i: 0 for i in range(len(main_facts))}
             for i in range(len(main_facts)):
+                #d is the distance beteen the main fact and the alternative fact
                 d = cost_matrix[i, 0]
+                #the higehr the distance, the lower the support score
                 support_scores[i][alt_idx] = max(0.0, 1.0 - d)
             nli_details.append((support_matrix.copy(), matched_pairs))
             continue
 
         matched = hungarian_match(cost_matrix, penalty_cost=penalty_cost)
+
+        #create the heatmaps matrix
         dim = max(len(main_facts), len(alt_facts))
         padded = np.full((dim, dim), max(1e6, penalty_cost * 10.0))
         padded[:len(main_facts), :len(alt_facts)] = cost_matrix
@@ -841,6 +868,7 @@ if __name__ == "__main__":
             else:
                 relevance_per_sentence.append([])
         
+        #extract facts from the alternatives
         facts_per_alternative = []
         for alt in alternatives:
             if not alt.strip():
@@ -859,12 +887,15 @@ if __name__ == "__main__":
 
         for facts in facts_per_sentence:
             if not facts:
+                #cannot use 0 because it will be interpreted as negative score. We add None and later will be skipped in the heatmap
                 sentence_scores.append(None)
                 sentence_raw_matrix.append(None)
                 sentence_nli_details.append(None)
                 fact_scores_per_sentence.append(None)
                 continue
             scores, raw_matrix, nli_details = evaluate_consistency_hungarian(facts, facts_per_alternative)
+
+            #extract value for html output
             sentence_scores.append(np.mean(scores))
             fact_scores_per_sentence.append(scores)
             sentence_nli_details.append((facts, nli_details))
@@ -892,4 +923,5 @@ if __name__ == "__main__":
             fact_scores_per_sentence=fact_scores_per_sentence,
             relevance_per_sentence=relevance_per_sentence,
         )
+
         print(f"  Tokens: {_prompt_tokens} | Time: {time.time() - start_time:.2f}s → {out_html}\n")
