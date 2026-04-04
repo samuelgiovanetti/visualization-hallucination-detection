@@ -28,8 +28,6 @@ The script calls **Vertex AI Gemini** (`generateContent` on `aiplatform.googleap
 
 ```bash
 export GEMINI_API_KEY="your-api-key"
-# or
-export GOOGLE_API_KEY="your-api-key"
 ```
 
 The code does **not** read `GOOGLE_PROJECT_ID`; only the key above is required.
