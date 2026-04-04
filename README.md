@@ -9,13 +9,6 @@ Pipeline that estimates **semantic entropy** in LLM answers: sample multiple com
 
 ## Setup
 
-Optional virtual environment:
-
-```bash
-python3 -m venv visual
-source visual/bin/activate   # macOS / Linux
-```
-
 Install dependencies:
 
 ```bash
