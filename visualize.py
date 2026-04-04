@@ -331,7 +331,7 @@ def generate_answers(prompt, num_answers=10):
     while not main_output.strip() and attempts > 0:
         main_output = vertex_generate(
             messages,
-            temperature=0.9,
+            temperature=0.5,
             max_tokens=MAX_TOKENS_ANSWER,
             thinking_budget=0,
         )
@@ -342,7 +342,7 @@ def generate_answers(prompt, num_answers=10):
     for _ in range(num_answers - 1):
         alt_output = vertex_generate(
             messages,
-            temperature=0.5,
+            temperature=0.9,
             top_p=0.9,
             max_tokens=MAX_TOKENS_ANSWER,
             thinking_budget=0,
@@ -356,13 +356,12 @@ def generate_answers(prompt, num_answers=10):
 def expand_short_answer(question: str, answer: str) -> str:
     ans = _clean_generated_text(answer)
     
-    if len(ans.split()) >= 6:
+    if len(ans.split()) >= 4:
         return ans
         
-    q_clean = question.strip().rstrip("?")
     ans_clean = ans.rstrip(".")
     
-    return f"Regarding the question '{q_clean}', the answer is {ans_clean}."
+    return f"The answer is {ans_clean}."
 
 def _clean_generated_text(text: str) -> str:
     """Remove simple markdown artifacts and normalize whitespace."""
@@ -879,16 +878,17 @@ def write_heatmap_html(
 ) -> None:
     def _format_text(t: str) -> str:
         ct = _clean_generated_text(t)
-        m = re.match(r"^Regarding the question '(.*?)', the answer is (.*)$", ct)
+        # Nuova regex che intercetta "The answer is " (case-insensitive)
+        m = re.match(r"^The answer is\s+(.*)$", ct, flags=re.IGNORECASE)
         if m:
-            q = html.escape(m.group(1))
-            a = html.escape(m.group(2))
-            return f"<span style='color:#aaa; font-weight:normal; font-size:0.85em;'>Regarding the question '{q}', the answer is </span><strong>{a}</strong>"
+            a = html.escape(m.group(1))
+            return f"<span style='color:#aaa; font-weight:normal; font-size:0.85em;'>The answer is </span><strong>{a}</strong>"
         return html.escape(ct)
 
     def _strip_text(t: str) -> str:
         ct = _clean_generated_text(t)
-        m = re.match(r"^Regarding the question '.*?', the answer is (.*)$", ct)
+        # Nuova regex per la tabella dei match NLI
+        m = re.match(r"^The answer is\s+(.*)$", ct, flags=re.IGNORECASE)
         if m:
             return m.group(1)
         return ct
