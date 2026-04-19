@@ -4,6 +4,12 @@ Pipeline that estimates **semantic uncertainty** in LLM answers: sample multiple
 
 The pipeline also acts as an evaluation tool by benchmarking the extracted facts against a **Gold Standard**, calculating optimal classification thresholds via Precision-Recall curves, and computing Pearson correlation metrics against LLM-as-a-judge scores.
 
+## Pipeline Architecture
+
+<img width="2708" height="1568" alt="Pipeline Architecture Diagram" src="https://github.com/user-attachments/assets/a46d54c0-41b7-40c1-9705-6ba2213d53ff" />
+
+*The diagram illustrates the end-to-end workflow: from sampling LLM completions and extracting atomic facts, to computing NLI entailment matrices, visualizing the support heatmap, and calibrating thresholds using Prometheus validation.*
+
 ## Requirements
 
 - **Python 3.11+** recommended (tested with 3.11)
@@ -79,4 +85,4 @@ The final summary contains:
 - A dynamically generated PR curve plot showing optimal threshold calibration.
 - **Pearson Correlation** coefficient between the local NLI Support Score and the Prometheus LLM score.
 - **NLI Support Accuracy** percentage based on the calibrated threshold.
-- A comprehensive table of all queries with pass/fail alignment highlights.
+- A comprehensive table of all queries with pass/fail alignment highlights.<img width="2708" height="1568" alt="Gemini_Generated_Image_t10h22t10h22t10h" src="https://github.com/user-attachments/assets/a46d54c0-41b7-40c1-9705-6ba2213d53ff" />
