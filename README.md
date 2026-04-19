@@ -85,4 +85,4 @@ The final summary contains:
 - A dynamically generated PR curve plot showing optimal threshold calibration.
 - **Pearson Correlation** coefficient between the local NLI Support Score and the Prometheus LLM score.
 - **NLI Support Accuracy** percentage based on the calibrated threshold.
-- A comprehensive table of all queries with pass/fail alignment highlights.<img width="2708" height="1568" alt="Gemini_Generated_Image_t10h22t10h22t10h" src="https://github.com/user-attachments/assets/a46d54c0-41b7-40c1-9705-6ba2213d53ff" />
+- A comprehensive table of all queries with pass/fail alignment highlights.
