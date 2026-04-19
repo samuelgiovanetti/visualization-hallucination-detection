@@ -1,6 +1,8 @@
-# Semantic Entropy Heatmap
+# Semantic Entropy & Alignment Heatmap
 
-Pipeline that estimates **semantic entropy** in LLM answers: sample multiple completions, extract atomic facts, align alternatives with an **NLI cross-encoder** and the **Hungarian algorithm**, then emit an **HTML heatmap** (green = strong cross-response support, red = higher inconsistency / hallucination risk).
+Pipeline that estimates **semantic uncertainty** in LLM answers: sample multiple completions, extract atomic facts, align alternatives with an **NLI cross-encoder** and the **Hungarian algorithm**, then emit an **HTML heatmap** (green = strong cross-response support, red = higher inconsistency / hallucination risk). 
+
+The pipeline also acts as an evaluation tool by benchmarking the extracted facts against a **Gold Standard**, calculating optimal classification thresholds via Precision-Recall curves, and computing Pearson correlation metrics against LLM-as-a-judge scores.
 
 ## Requirements
 
@@ -33,12 +35,12 @@ On first run, **NLTK** downloads `punkt` and `punkt_tab` automatically. The NLI 
 python visualize.py
 ```
 
-Writes HTML files in the current working directory (e.g. `heatmap_q1.html`, …) for each `(question, gold answer)` pair in `TRIVIA_GOLD` inside `visualize.py`.
+Writes HTML files in the output directory (e.g. `heatmap_q1.html`, …) for each `(question, gold answer)` pair in the target JSON dataset. The script automatically handles both dictionary-based and list-based JSON structures.
 
 ### Notable settings in code
 
 | Item | Value in `visualize.py` |
-|------|-------------------------|
+| :--- | :--- |
 | LLM | `gemini-2.5-flash` |
 | NLI | `cross-encoder/nli-deberta-v3-large` |
 | Sampling | `num_answers=10` → **1** main answer + **9** alternatives |
@@ -46,22 +48,35 @@ Writes HTML files in the current working directory (e.g. `heatmap_q1.html`, …)
 
 ## What the pipeline does
 
-1. Samples one main answer and several alternatives (different temperatures).
-2. Splits text with **NLTK**, then extracts **atomic facts** via few-shot prompting (FActScore-style) through the LLM.
-3. Scores fact **relevance** to the question (LLM returns a JSON boolean array).
-4. For each relevant sentence, builds **NLI support** matrices between main facts and each alternative’s facts; runs **`scipy.optimize.linear_sum_assignment`** (Hungarian) for optimal one-to-one matching.
-5. For evaluation, compares facts to the **gold** answer with an LLM judge (`MATCH` / `CONTRADICT` / `NEUTRAL`).
-6. Writes **HTML** with per-sentence heat coloring, summary tables, expandable NLI matrices, and per-fact scores.
+1. **Generation:** Samples one main answer and several alternatives (different temperatures).
+2. **Global Eval:** Evaluates the main answer against a gold standard using an LLM-as-a-judge (Prometheus scale).
+3. **Segmentation:** Expands short answers, splits text with **NLTK**, and extracts **atomic facts** via few-shot prompting (FActScore-style) through the LLM.
+4. **Filtering:** Scores fact relevance to the question (LLM returns a JSON boolean array) to filter out conversational noise. Deduplicates facts via NLI.
+5. **Local Eval:** Evaluates each individual relevant fact against the gold standard using both an LLM Judge (`MATCH`/`CONTRADICT`/`NEUTRAL`) and the local NLI model.
+6. **Support Matrix:** Builds NLI support matrices between main facts and each alternative’s facts.
+7. **Matching:** Runs `scipy.optimize.linear_sum_assignment` (Hungarian algorithm) for optimal one-to-one matching between main and alternative facts.
+8. **Aggregation:** Computes the final support score for each sentence.
+9. **Visualization:** Writes HTML with per-sentence heat coloring, expandable NLI matrices, and per-fact scores.
+10. **Calibration:** Computes optimal classification thresholds using Precision-Recall curves based on the Prometheus target, and calculates Pearson correlation between NLI Support and LLM grading. Outputs a final Execution Summary.
 
 ## Output
 
+### Individual Heatmaps
+
 Each heatmap includes:
+- Sentence-level colors from support scores across sampled answers.
+- Saturation tied to the fraction of relevant facts per sentence.
+- Atomic facts with per-fact scores and `[not relevant]` tags where applicable.
+- Gold alignment labels (Match / Contradiction / Neutral).
+- Expandable NLI fact matrices (main × alternative) per alternative.
 
-- Sentence-level colors from **support scores** across sampled answers
-- Saturation tied to the **fraction of relevant facts** per sentence
-- **Atomic facts** with per-fact scores and `[not relevant]` tags where applicable
-- **Gold alignment** labels (Match / Contradiction / Neutral) when that path runs
-- Expandable **NLI fact matrices** (main × alternative) per alternative
-- Main answer, alternatives, and extracted facts per alternative
+Empty questions produce a bypass HTML page explaining why and forcing scores to `0.0`.
 
-Empty questions produce a **bypass** HTML page explaining why and forcing scores to `0.0`.
+### Execution Summary (`execution_summary.html`)
+
+The final summary contains:
+- Total token usage and processing time.
+- A dynamically generated PR curve plot showing optimal threshold calibration.
+- **Pearson Correlation** coefficient between the local NLI Support Score and the Prometheus LLM score.
+- **NLI Support Accuracy** percentage based on the calibrated threshold.
+- A comprehensive table of all queries with pass/fail alignment highlights.
