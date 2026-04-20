@@ -22,6 +22,11 @@ Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
+Edit the following variables (lines 43–46) if needed:
+NLI_MODEL_ID = "cross-encoder/nli-deberta-v3-large"
+MAX_TOKENS_ANSWER = 1024
+MAX_TOKENS_FACTS = 600
+DATASET_PATH = "squad_failed_examples_requested_runs.json"
 
 ### Environment variables
 
@@ -42,6 +47,14 @@ python visualize.py
 ```
 
 Writes HTML files in the output directory (e.g. `heatmap_q1.html`, …) for each `(question, gold answer)` pair in the target JSON dataset. The script automatically handles both dictionary-based and list-based JSON structures.
+
+It is also possible to limit the number of dataset questions processed by passing a number as a parameter (representing the number of questions to process). For example:
+
+```bash
+python visualize.py 5
+```
+This processes only the first 5 questions in the dataset.
+
 
 ### Notable settings in code
 
