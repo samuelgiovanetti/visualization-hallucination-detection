@@ -22,11 +22,14 @@ Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
+
 Edit the following variables (lines 43–46) if needed:
+```bash
 NLI_MODEL_ID = "cross-encoder/nli-deberta-v3-large"
 MAX_TOKENS_ANSWER = 1024
 MAX_TOKENS_FACTS = 600
 DATASET_PATH = "squad_failed_examples_requested_runs.json"
+```
 
 ### Environment variables
 
