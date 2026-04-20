@@ -6,7 +6,7 @@ The pipeline also serves as an evaluation tool by benchmarking the extracted fac
 
 ## Pipeline Architecture
 
-<img width="2708" height="1568" alt="Pipeline Architecture Diagram" src="[https://github.com/user-attachments/assets/a46d54c0-41b7-40c1-9705-6ba2213d53ff](https://github.com/user-attachments/assets/a46d54c0-41b7-40c1-9705-6ba2213d53ff)" />
+<img width="2708" height="1568" alt="Pipeline Architecture Diagram" src="https://github.com/user-attachments/assets/a46d54c0-41b7-40c1-9705-6ba2213d53ff" />
 
 *The diagram illustrates the end-to-end workflow: from sampling LLM completions and extracting atomic facts, to computing NLI entailment matrices, visualizing the support heatmap, and calibrating thresholds using Prometheus validation.*
 
