@@ -189,3 +189,13 @@ The final summary contains:
 - Pearson correlation between the NLI Support Score and the Prometheus score.
 - NLI Support Accuracy computed from the calibrated threshold.
 - A table of all processed queries with report links and pass/fail alignment highlights.
+
+## Limitations
+
+While HEAT provides granular visualization of answer stability, the underlying methodology has several known structural limitations:
+
+* **Confidently Repeated Errors (The Semantic Entropy Problem):** The pipeline measures internal consistency, not objective truth. If the model is wrong in a highly stable way—meaning all alternative samples confidently repeat the exact same incorrect answer—the pipeline will assign a high support score (green) and fail to detect the hallucination. 
+* **Broad Answer Spaces & Multiple Plausible Answers:** The method struggles when a question admits multiple valid framings or non-canonical answers. In such cases, the alternative samples may legitimately diverge into different topics (e.g., citing "progressive taxation" vs. "social safety nets" for an economic policy question). Low agreement here does not necessarily mean the model is hallucinating.
+* **Brittleness to Surface Form Variations:** Near-correct answers can be heavily penalized if alternative samples drift toward aliases, different naming conventions, or near-miss entity references (e.g., "The Joe Strummer Foundation" vs. "Strummerville", or "halfpenny" vs. "new halfpenny"). The support mechanism is brittle to these variations, causing the score to collapse even if the core fact is acceptable.
+* **Underspecified Prompts:** Questions that are too context-poor (e.g., "Who presided over the assembly?") force the model to explore vastly different interpretations across its sampled alternatives. This prompt-ambiguity produces unstable local evidence, rendering the heatmap less diagnostically useful.
+* **Dataset Sensitivity:** Pipeline performance is highly dependent on dataset characteristics. It performs well on datasets with canonical, factoid answers (like TriviaQA), but accuracy and correlation metrics drop substantially on highly contextual datasets (like SQuAD) where answers are more sensitive to paraphrase, abstraction level, and discourse framing. Performance is further penalized by severe class imbalance as the method transfers less cleanly to datasets with skewed distributions (e.g., in the SQuAD subset, 83% of the answers were classified as contradictory by the Prometheus Score).
