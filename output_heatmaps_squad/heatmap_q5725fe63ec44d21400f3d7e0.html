@@ -1,0 +1,135 @@
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; line-height: 1.6; background-color: #fafafa; }
+        .highlight { padding: 2px 0px; border-radius: 3px; transition: background-color 0.3s; display: inline; }
+        .highlight:hover { filter: brightness(0.9); cursor: pointer; }
+        .legend { margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 5px; font-size: 0.9em; border: 1px solid #ddd; }
+        .paragraph-box { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .generated-responses { margin-top: 40px; border-top: 2px solid #eee; padding-top: 20px; }
+        .response-item { background: #fff; border: 1px solid #e1e4e8; padding: 15px; margin-bottom: 10px; border-radius: 5px; white-space: pre-wrap; word-break: break-word; }
+        .main-response { border-left: 5px solid #28a745; }
+        .alt-response { border-left: 5px solid #6c757d; }
+        table { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 0.85em; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); table-layout: fixed; }
+        th, td { border: 1px solid #ddd; padding: 10px; vertical-align: top; }
+        th { background-color: #f1f3f5; text-align: center; }
+        td.text-cell { text-align: left; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+        td.num { text-align: center; }
+        .facts-block { margin-top: 40px; padding: 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+        .facts-block h3 { margin-top: 0; }
+        .fact-sentence { font-weight: bold; margin-top: 12px; }
+        .fact-sentence:first-child { margin-top: 0; }
+        .facts-block ul { margin: 6px 0 0 0; padding-left: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2 style="color: #333;">Heatmap: Support Score</h2>
+    <p><strong>Prompt:</strong> <em>What are the factors that are contributing to the desire to have SR 99 improved to be of interstate standards?</em></p>
+    <p><strong>Gold standard:</strong> <em>rapidly raising population and traffic in cities along SR 99</em></p>
+    <p><strong>Prometheus Score:</strong> <em>1</em></p>
+    <div class="paragraph-box">
+<span style="background-color: #fff; color: #aaa; padding: 2px 0;" title="Not scored"> The provided context does not mention factors contributing to the desire to have SR 99 improved to be of interstate standards. </span>
+    </div>
+    <div class="legend">
+        <strong>Color Legend (Support Score):</strong><br><br>
+        <span style="background-color: hsl(120, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Green (High Support, ~1.0)</span> = Fact is consistently backed by alternative responses.<br><br>
+        <span style="background-color: hsl(60, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Yellow (Medium Support, ~0.5)</span> = Fact is only partially supported or alternatives diverge slightly.<br><br>
+        <span style="background-color: hsl(0, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Red (Low Support, ~0.0)</span> = Hallucination Risk. Fact is contradicted or ignored by alternatives.<br><br>
+        <span style="background-color: #fff; color: #aaa; padding: 3px 6px; border-radius: 3px; border: 1px dashed #ccc;">White / No Color</span> = Not scored.<br><br>
+        <strong>Color Intensity:</strong> Faded colors indicate fewer facts are relevant to the question.
+    </div>
+
+    <h3 style="color: #333; margin-top: 40px;">Sentence Support Summary</h3>
+    <table><thead><tr>
+        <th style="width:31%;">Sentence</th>
+        <th style="width:7%;">Mean</th>
+<th style='width:5%;'>Alt 1</th><th style='width:5%;'>Alt 2</th><th style='width:5%;'>Alt 3</th><th style='width:5%;'>Alt 4</th><th style='width:5%;'>Alt 5</th><th style='width:5%;'>Alt 6</th><th style='width:5%;'>Alt 7</th><th style='width:5%;'>Alt 8</th><th style='width:5%;'>Alt 9</th></tr></thead><tbody></tbody></table><div class="facts-block"><h3 style="color: #333;">Atomic Facts &amp; Support Scores</h3><p class="fact-sentence">1. The provided context does not mention factors contributing to the desire to have SR 99 improved to be of interstate standards.</p><ul style='list-style:none;padding-left:0.5em;'><li style='margin:3px 0;padding:4px 8px;color:#888;'>The provided context does not mention factors contributing to the desire to have SR 99 improved to be of interstate standards. <span style='font-size:0.75em;color:#999;'>[not relevant]</span></li></ul></div>
+    <div class="generated-responses">
+        <h3 style="color: #333;">The Generated Responses</h3>
+        <div class="response-item main-response">
+            <strong>1. Main Response:</strong><br>
+            The provided context does not mention factors contributing to the desire to have SR 99 improved to be of interstate standards.
+        </div>
+
+        <div class="response-item alt-response">
+            <strong>2. Alternative:</strong><br>
+            Several factors contribute to the desire for SR 99 to be improved to interstate standards:
+Traffic Congestion: SR 99, particularly through the Central Valley, experiences significant traffic congestion, impacting travel times and freight movement. Upgrading it to interstate standards would improve traffic flow and reduce bottlenecks.
+Economic Development: Better transportation infrastructure is crucial for economic growth. An improved SR 99 would facilitate the movement of goods and services, supporting agriculture, manufacturing, and other industries in the Central Valley.
+Safety: While some sections of SR 99 are freeway-grade, others still have at-grade intersections and undivided highways, which contribute to a higher accident rate. Interstate standards would involve features like limited access, grade separations, and wider shoulders, enhancing safety for motorists.
+System Redundancy and Reliability: The Central Valley&#x27;s primary north-south route is I-5, which can be prone to closures due to weather, accidents, or other issues. An upgraded SR 99 would provide a vital alternative, improving the overall reliability and resilience of the state&#x27;s transportation network.
+Population Growth: The Central Valley is experiencing significant population growth, leading to increased demand on existing infrastructure. Upgrading SR 99 is seen as necessary to accommodate this growth and prevent further deterioration of traffic conditions.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Several factors contribute to the desire for SR 99 to be improved to interstate standards:
+Traffic Congestion: SR 99, particularly through the Central Valley, experiences significant traffic congestion, impacting travel times and freight movement.</li><li>Safety: While some sections of SR 99 are freeway-grade, others still have at-grade intersections and undivided highways, which contribute to a higher accident rate.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>3. Alternative:</strong><br>
+            Several factors contribute to the desire for SR 99 to be improved to interstate standards:
+Congestion Relief: As a major north-south artery, SR 99 experiences significant traffic congestion, especially in urban areas. Upgrading it to interstate standards would involve adding lanes, improving interchanges, and potentially bypassing populated areas, all of which aim to alleviate this congestion.
+Economic Development: Improved transportation infrastructure is often seen as a catalyst for economic growth. A more efficient SR 99 could facilitate the movement of goods and services, support businesses, and attract new investments to communities along the corridor.
+Safety Enhancements: Interstate standards typically involve design features that enhance safety, such as wider shoulders, improved sightlines, and controlled access. Upgrading SR 99 to these standards could lead to a reduction in accidents and fatalities.
+Consistency and Throughput: Having a continuous, high-speed, and consistent roadway from north to south would improve travel times and predictability for long-distance travelers and commercial vehicles, integrating better with the national interstate system.
+Resilience and Redundancy: In some regions, SR 99 serves as an important alternative or parallel route to I-5. Improving it to interstate standards could enhance its role in providing resilience and redundancy to the overall transportation network, particularly during incidents or emergencies on I-5.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Consistency and Throughput: Having a continuous, high-speed, and consistent roadway from north to south would improve travel times and predictability for long-distance travelers and commercial vehicles, integrating better with the national interstate system.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>4. Alternative:</strong><br>
+            Several factors contribute to the desire to upgrade SR 99 to interstate standards. These include traffic congestion, particularly in urban areas and at key interchanges, which leads to significant delays and reduced travel times. Another major factor is safety concerns due to the current design, which often includes at-grade intersections and limited access, increasing the risk of accidents. The need for improved freight mobility is also a significant driver, as SR 99 is a crucial corridor for moving goods throughout California, and a more efficient route would benefit the economy. Finally, the desire for enhanced regional connectivity and a more consistent transportation network across the state plays a role, as an interstate-standard SR 99 would better integrate with the broader national highway system.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>These include traffic congestion, particularly in urban areas and at key interchanges, which leads to significant delays and reduced travel times.</li><li>Another major factor is safety concerns due to the current design, which often includes at-grade intersections and limited access, increasing the risk of accidents.</li><li>The need for improved freight mobility is also a significant driver, as SR 99 is a crucial corridor for moving goods throughout California, and a more efficient route would benefit the economy.</li><li>Finally, the desire for enhanced regional connectivity and a more consistent transportation network across the state plays a role, as an interstate-standard SR 99 would better integrate with the broader national highway system.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>5. Alternative:</strong><br>
+            Several factors contribute to the desire for SR 99 to be improved to interstate standards:
+Traffic Congestion: SR 99 experiences significant traffic congestion, particularly in urban areas, leading to delays and increased travel times. Upgrading to interstate standards would aim to alleviate this congestion through features like more lanes, improved interchanges, and better traffic flow management.
+Safety Concerns: As a major arterial, SR 99 has a higher incidence of accidents compared to true interstates due to factors such as at-grade intersections, uncontrolled access, and varying speed limits. Improving it to interstate standards would enhance safety by eliminating these features and implementing stricter design parameters.
+Economic Development: A more efficient and reliable transportation corridor can stimulate economic growth by facilitating the movement of goods and people. Upgrading SR 99 to interstate standards is seen as a way to support commerce, attract businesses, and create jobs.
+Regional Connectivity: SR 99 serves as a vital north-south link through California&#x27;s Central Valley. Improving it to interstate standards would enhance regional connectivity, making it easier and faster to travel between major population centers and agricultural areas.
+Outdated Infrastructure: Portions of SR 99 were built decades ago and no longer meet modern transportation demands or design standards. Upgrading is necessary to modernize the infrastructure, ensuring it can handle current and future traffic volumes efficiently.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Several factors contribute to the desire for SR 99 to be improved to interstate standards:
+Traffic Congestion: SR 99 experiences significant traffic congestion, particularly in urban areas, leading to delays and increased travel times.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>6. Alternative:</strong><br>
+            The desire to upgrade SR 99 to interstate standards is driven by several factors:
+Increased Traffic and Congestion: As the population and economic activity in the region grow, SR 99 experiences higher traffic volumes, leading to significant congestion, especially during peak hours. Upgrading it to interstate standards would involve adding lanes, improving interchanges, and potentially bypassing urban areas to alleviate these bottlenecks.
+Economic Development and Freight Mobility: SR 99 serves as a vital north-south corridor for commerce and freight movement throughout California&#x27;s Central Valley. Improving it to interstate standards would enhance the efficiency of goods movement, reduce transportation costs for businesses, and support economic growth by providing a more reliable and faster route for commercial vehicles.
+Safety Concerns: Older highway designs, like parts of SR 99, may have features that contribute to a higher accident rate compared to modern interstate standards. These can include at-grade intersections, limited access points, and tighter curves. Upgrading would involve addressing these safety deficiencies through better engineering, grade separations, and improved access control.
+Regional Connectivity and Travel Time Savings: An improved SR 99 would offer better connectivity between communities and major economic centers in the Central Valley, reducing travel times for both commuters and long-distance travelers. This would facilitate easier access to jobs, services, and recreational opportunities.
+Consistency with National Highway System: Bringing SR 99 up to interstate standards would align it more closely with the national highway system, providing a more consistent and predictable travel experience for drivers, especially those traveling long distances. It would also make it eligible for different categories of federal funding.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The desire to upgrade SR 99 to interstate standards is driven by several factors:
+Increased Traffic and Congestion: As the population and economic activity in the region grow, SR 99 experiences higher traffic volumes, leading to significant congestion, especially during peak hours.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>7. Alternative:</strong><br>
+            The desire to upgrade SR 99 to interstate standards is driven by several factors:
+Increased Traffic and Congestion: As the population and economic activity in the region grow, SR 99 experiences higher traffic volumes, leading to significant congestion, especially during peak hours. Upgrading to interstate standards would involve adding lanes, improving interchanges, and enhancing overall capacity to alleviate these issues.
+Safety Concerns: The current design of SR 99, with numerous at-grade intersections, uncontrolled access points, and varying speed limits, contributes to a higher accident rate compared to full-access control highways. Interstate standards would introduce features like grade-separated interchanges, controlled access, and consistent design elements, significantly improving safety.
+Economic Development and Efficiency: An improved SR 99, meeting interstate standards, would facilitate more efficient movement of goods and people. This enhanced connectivity and reduced travel times are crucial for supporting regional economic growth, attracting businesses, and improving supply chain logistics.
+Regional Connectivity and System Integration: SR 99 serves as a vital north-south corridor, paralleling and often relieving pressure from Interstate 5. Upgrading it to interstate standards would create a more robust and integrated transportation network, offering a high-capacity alternative and improving overall regional mobility.
+Future Growth Projections: Planning for future population and economic expansion necessitates a transportation infrastructure capable of handling increased demand. Upgrading SR 99 to interstate standards is a proactive measure to accommodate projected growth and prevent future transportation bottlenecks.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The desire to upgrade SR 99 to interstate standards is driven by several factors:
+Increased Traffic and Congestion: As the population and economic activity in the region grow, SR 99 experiences higher traffic volumes, leading to significant congestion, especially during peak hours.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>8. Alternative:</strong><br>
+            The desire to improve SR 99 to interstate standards is driven by several factors:
+Increased Traffic Congestion: As the population and economic activity in the region grow, SR 99 experiences significant traffic congestion, leading to longer commute times and reduced efficiency. Upgrading to interstate standards would involve adding lanes, improving interchanges, and implementing other features to handle higher traffic volumes more effectively.
+Safety Concerns: Older highway designs, like parts of SR 99, may have features such as at-grade intersections, closely spaced access points, and lack of shoulders that contribute to a higher risk of accidents. Interstate standards prioritize safety through limited access, grade-separated interchanges, wider lanes, and ample shoulders, which would reduce collision potential.
+Economic Development: A more efficient and reliable transportation corridor can stimulate economic growth by facilitating the movement of goods and people. Upgrading SR 99 would improve freight mobility, support businesses, and enhance regional connectivity, attracting new investments and job opportunities.
+Regional Connectivity and System Consistency: SR 99 serves as a vital north-south artery in California. Improving it to interstate standards would create a more consistent and high-quality transportation experience across the state&#x27;s highway network, especially as it connects to existing interstates. This consistency benefits long-haul travelers and commercial traffic.
+Outdated Infrastructure: Portions of SR 99 were built decades ago and may not meet current engineering or capacity requirements. Upgrading to interstate standards presents an opportunity to modernize bridges, overpasses, and other infrastructure elements, ensuring long-term durability and resilience.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The desire to improve SR 99 to interstate standards is driven by several factors:
+Increased Traffic Congestion: As the population and economic activity in the region grow, SR 99 experiences significant traffic congestion, leading to longer commute times and reduced efficiency.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>9. Alternative:</strong><br>
+            The desire to improve SR 99 to interstate standards is driven by several factors:
+Increased Traffic Congestion: As the population and economic activity in the region grow, SR 99 experiences significant traffic bottlenecks, leading to longer commute times and decreased efficiency for both personal and commercial travel.
+Safety Concerns: The current design of SR 99, with numerous at-grade intersections and limited access points, contributes to a higher accident rate compared to full-access freeways. Upgrading to interstate standards would involve eliminating these conflict points, thereby enhancing safety.
+Economic Development: A more efficient and reliable transportation corridor like an interstate-standard SR 99 would better support economic growth by facilitating the movement of goods and services, attracting new businesses, and improving access to employment centers.
+Regional Connectivity: Improving SR 99 would enhance its role as a vital north-south artery, better connecting communities throughout the Central Valley and providing a more robust alternative or complement to I-5 for long-distance travel and freight movement.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The desire to improve SR 99 to interstate standards is driven by several factors:
+Increased Traffic Congestion: As the population and economic activity in the region grow, SR 99 experiences significant traffic bottlenecks, leading to longer commute times and decreased efficiency for both personal and commercial travel.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>10. Alternative:</strong><br>
+            The desire to improve SR 99 to interstate standards is driven by several key factors.
+First, traffic congestion is a major concern. SR 99 is a critical north-south corridor, and increasing population and commercial activity have led to significant delays and bottlenecks. Upgrading it to interstate standards, with features like controlled access, wider lanes, and improved interchanges, would enhance traffic flow and reduce travel times.
+Second, safety is a significant consideration. As a heavily used arterial, SR 99 has sections with numerous access points, at-grade intersections, and varying speed limits, which contribute to a higher accident rate. Interstate standards would incorporate features designed to improve safety, such as grade separations, consistent design speeds, and clear zones, thereby reducing the potential for collisions.
+Third, economic development and freight mobility play a crucial role. An improved SR 99 would better facilitate the movement of goods and services, supporting local and regional economies. A more efficient transportation network attracts businesses and can reduce transportation costs, making the area more competitive.
+Finally, regional connectivity and emergency preparedness are also factors. An upgraded SR 99 would provide a more robust and reliable transportation link for the region, which is vital for daily commuting, tourism, and especially for emergency response and evacuation during natural disasters or other crises.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>First, traffic congestion is a major concern.</li><li>Second, safety is a significant consideration.</li><li>A more efficient transportation network attracts businesses and can reduce transportation costs, making the area more competitive.</li><li>An upgraded SR 99 would provide a more robust and reliable transportation link for the region, which is vital for daily commuting, tourism, and especially for emergency response and evacuation during natural disasters or other crises.</li></ul></div></div></body></html>

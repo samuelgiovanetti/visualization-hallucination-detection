@@ -1,0 +1,98 @@
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; line-height: 1.6; background-color: #fafafa; }
+        .highlight { padding: 2px 0px; border-radius: 3px; transition: background-color 0.3s; display: inline; }
+        .highlight:hover { filter: brightness(0.9); cursor: pointer; }
+        .legend { margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 5px; font-size: 0.9em; border: 1px solid #ddd; }
+        .paragraph-box { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .generated-responses { margin-top: 40px; border-top: 2px solid #eee; padding-top: 20px; }
+        .response-item { background: #fff; border: 1px solid #e1e4e8; padding: 15px; margin-bottom: 10px; border-radius: 5px; white-space: pre-wrap; word-break: break-word; }
+        .main-response { border-left: 5px solid #28a745; }
+        .alt-response { border-left: 5px solid #6c757d; }
+        table { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 0.85em; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); table-layout: fixed; }
+        th, td { border: 1px solid #ddd; padding: 10px; vertical-align: top; }
+        th { background-color: #f1f3f5; text-align: center; }
+        td.text-cell { text-align: left; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+        td.num { text-align: center; }
+        .facts-block { margin-top: 40px; padding: 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+        .facts-block h3 { margin-top: 0; }
+        .fact-sentence { font-weight: bold; margin-top: 12px; }
+        .fact-sentence:first-child { margin-top: 0; }
+        .facts-block ul { margin: 6px 0 0 0; padding-left: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2 style="color: #333;">Heatmap: Support Score</h2>
+    <p><strong>Prompt:</strong> <em>The black plague ravaged Europe for three years followed by what country?</em></p>
+    <p><strong>Gold standard:</strong> <em>Russia</em></p>
+    <p><strong>Prometheus Score:</strong> <em>1</em></p>
+    <div class="paragraph-box">
+<span class="highlight" style="background-color: hsl(9.91, 80.0%, 80.0%);" title="Support: 0.08 | Relevant facts: 1/1"> The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire. </span>
+    </div>
+    <div class="legend">
+        <strong>Color Legend (Support Score):</strong><br><br>
+        <span style="background-color: hsl(120, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Green (High Support, ~1.0)</span> = Fact is consistently backed by alternative responses.<br><br>
+        <span style="background-color: hsl(60, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Yellow (Medium Support, ~0.5)</span> = Fact is only partially supported or alternatives diverge slightly.<br><br>
+        <span style="background-color: hsl(0, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Red (Low Support, ~0.0)</span> = Hallucination Risk. Fact is contradicted or ignored by alternatives.<br><br>
+        <span style="background-color: #fff; color: #aaa; padding: 3px 6px; border-radius: 3px; border: 1px dashed #ccc;">White / No Color</span> = Not scored.<br><br>
+        <strong>Color Intensity:</strong> Faded colors indicate fewer facts are relevant to the question.
+    </div>
+
+    <h3 style="color: #333; margin-top: 40px;">Sentence Support Summary</h3>
+    <table><thead><tr>
+        <th style="width:31%;">Sentence</th>
+        <th style="width:7%;">Mean</th>
+<th style='width:5%;'>Alt 1</th><th style='width:5%;'>Alt 2</th><th style='width:5%;'>Alt 3</th><th style='width:5%;'>Alt 4</th><th style='width:5%;'>Alt 5</th><th style='width:5%;'>Alt 6</th><th style='width:5%;'>Alt 7</th><th style='width:5%;'>Alt 8</th><th style='width:5%;'>Alt 9</th></tr></thead><tbody><tr><td class='text-cell'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</td><td class='num' style='background-color: hsl(9.91, 80%, 80%); font-weight: bold;'>0.08</td><td class='num' style='background-color: hsl(5.13, 80%, 80%);'>0.04</td><td class='num' style='background-color: hsl(0.01, 80%, 80%);'>0.00</td><td class='num' style='background-color: hsl(0.61, 80%, 80%);'>0.01</td><td class='num' style='background-color: hsl(0.01, 80%, 80%);'>0.00</td><td class='num' style='background-color: hsl(4.68, 80%, 80%);'>0.04</td><td class='num' style='background-color: hsl(0.23, 80%, 80%);'>0.00</td><td class='num' style='background-color: hsl(25.49, 80%, 80%);'>0.21</td><td class='num' style='background-color: hsl(0.01, 80%, 80%);'>0.00</td><td class='num' style='background-color: hsl(53.02, 80%, 80%);'>0.44</td></tr></tbody></table>
+    <details style="margin-top: 20px; border: 1px solid #ddd; border-radius: 8px; background: #fff; padding: 0;">
+      <summary style="cursor: pointer; padding: 14px; font-weight: bold; background: #f8f9fa; border-radius: 8px;">
+        Sentence 1: NLI Fact Matrix
+      </summary>
+      <div style="padding: 14px;">
+        <p style="margin-top:0;"><em>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</em></p>
+<h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 1</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The Black Death ravaged Europe for three years, and then it spread to Russia.'>The Black Death ravaged Europe for three years, an…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</td><td class='num' style='background-color:hsl(5.13,80%,80%);border:3px solid #333;'>0.04</td><td class='num' style='background-color:hsl(5.13,80%,80%);font-weight:bold;'>0.04</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 2</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The Black Plague ravaged Europe for three years, followed by China.'>The Black Plague ravaged Europe for three years, f…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</td><td class='num' style='background-color:hsl(0.01,80%,80%);border:3px solid #333;'>0.00</td><td class='num' style='background-color:hsl(0.01,80%,80%);font-weight:bold;'>0.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 3</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The Black Death ravaged Europe for three years, and was then followed by England.'>The Black Death ravaged Europe for three years, an…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</td><td class='num' style='background-color:hsl(0.61,80%,80%);border:3px solid #333;'>0.01</td><td class='num' style='background-color:hsl(0.61,80%,80%);font-weight:bold;'>0.01</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 4</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The Black Plague ravaged Europe for three years, followed by China.'>The Black Plague ravaged Europe for three years, f…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</td><td class='num' style='background-color:hsl(0.01,80%,80%);border:3px solid #333;'>0.00</td><td class='num' style='background-color:hsl(0.01,80%,80%);font-weight:bold;'>0.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 5</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='Following its devastation of Europe for three years, the Black Death next impacted Russia.'>Following its devastation of Europe for three year…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</td><td class='num' style='background-color:hsl(4.68,80%,80%);border:3px solid #333;'>0.04</td><td class='num' style='background-color:hsl(4.68,80%,80%);font-weight:bold;'>0.04</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 6</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The Black Plague, after devastating Europe for three years, spread to Russia.'>The Black Plague, after devastating Europe for thr…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</td><td class='num' style='background-color:hsl(0.23,80%,80%);border:3px solid #333;'>0.00</td><td class='num' style='background-color:hsl(0.23,80%,80%);font-weight:bold;'>0.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 7</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The Black Plague ravaged Europe for three years, and was followed by Egypt.'>The Black Plague ravaged Europe for three years, a…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</td><td class='num' style='background-color:hsl(25.49,80%,80%);border:3px solid #333;'>0.21</td><td class='num' style='background-color:hsl(25.49,80%,80%);font-weight:bold;'>0.21</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 8</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The Black Death ravaged Europe for three years, and was followed by the country of China.'>The Black Death ravaged Europe for three years, an…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</td><td class='num' style='background-color:hsl(0.01,80%,80%);border:3px solid #333;'>0.00</td><td class='num' style='background-color:hsl(0.01,80%,80%);font-weight:bold;'>0.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 9</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='There was no specific country that the plague &quot;followed&quot; in a sequential sense.'>There was no specific country that the plague &quot;fol…</th><th style='min-width:60px;font-size:0.85em;' title='The disease spread across the continent through trade routes and human movement.'>The disease spread across the continent through tr…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.</td><td class='num' style='background-color:hsl(53.02,80%,80%);border:3px solid #333;'>0.44</td><td class='num' style='background-color:hsl(20.01,80%,80%);border:1px solid #ddd;'>0.17</td><td class='num' style='background-color:hsl(53.02,80%,80%);font-weight:bold;'>0.44</td></tr></tbody></table></div></div></details><div class="facts-block"><h3 style="color: #333;">Atomic Facts &amp; Support Scores</h3><p class="fact-sentence">1. The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire. <span style="font-size:0.85em;color:#555;">(sentence avg: 0.08, LLM Alignment: 0.00, relevant: 1/1)</span></p><ul style='list-style:none;padding-left:0.5em;'><li style='margin:3px 0;padding:4px 8px;border-radius:4px;background-color:hsl(9.91,80%,85%);border-left:4px solid hsl(9.91,70%,50%);'>The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire. <span style='font-size:0.8em;color:#555;font-weight:bold;'>(0.08)</span> <span style='font-size:0.8em;color:#000;font-weight:bold;'>(Alignment: Contradiction)</span></li></ul></div>
+    <div class="generated-responses">
+        <h3 style="color: #333;">The Generated Responses</h3>
+        <div class="response-item main-response">
+            <strong>1. Main Response:</strong><br>
+            The Black Plague ravaged Europe for three years followed by outbreaks in the Islamic world, including North Africa and the Ottoman Empire.
+        </div>
+
+        <div class="response-item alt-response">
+            <strong>2. Alternative:</strong><br>
+            The Black Death ravaged Europe for three years, and then it spread to Russia.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Black Death ravaged Europe for three years, and then it spread to Russia.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>3. Alternative:</strong><br>
+            The Black Plague ravaged Europe for three years, followed by China.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Black Plague ravaged Europe for three years, followed by China.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>4. Alternative:</strong><br>
+            The Black Death ravaged Europe for three years, and was then followed by England.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Black Death ravaged Europe for three years, and was then followed by England.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>5. Alternative:</strong><br>
+            The Black Plague ravaged Europe for three years, followed by China.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Black Plague ravaged Europe for three years, followed by China.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>6. Alternative:</strong><br>
+            Following its devastation of Europe for three years, the Black Death next impacted Russia.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Following its devastation of Europe for three years, the Black Death next impacted Russia.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>7. Alternative:</strong><br>
+            The Black Plague, after devastating Europe for three years, spread to Russia.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Black Plague, after devastating Europe for three years, spread to Russia.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>8. Alternative:</strong><br>
+            The Black Plague ravaged Europe for three years, and was followed by Egypt.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Black Plague ravaged Europe for three years, and was followed by Egypt.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>9. Alternative:</strong><br>
+            The Black Death ravaged Europe for three years, and was followed by the country of China.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Black Death ravaged Europe for three years, and was followed by the country of China.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>10. Alternative:</strong><br>
+            The Black Death, or Black Plague, ravaged Europe from roughly 1347 to 1350. There was no specific country that the plague &quot;followed&quot; in a sequential sense. The disease spread across the continent through trade routes and human movement.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>There was no specific country that the plague &quot;followed&quot; in a sequential sense.</li><li>The disease spread across the continent through trade routes and human movement.</li></ul></div></div></body></html>

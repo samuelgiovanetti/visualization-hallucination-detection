@@ -1,0 +1,98 @@
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; line-height: 1.6; background-color: #fafafa; }
+        .highlight { padding: 2px 0px; border-radius: 3px; transition: background-color 0.3s; display: inline; }
+        .highlight:hover { filter: brightness(0.9); cursor: pointer; }
+        .legend { margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 5px; font-size: 0.9em; border: 1px solid #ddd; }
+        .paragraph-box { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .generated-responses { margin-top: 40px; border-top: 2px solid #eee; padding-top: 20px; }
+        .response-item { background: #fff; border: 1px solid #e1e4e8; padding: 15px; margin-bottom: 10px; border-radius: 5px; white-space: pre-wrap; word-break: break-word; }
+        .main-response { border-left: 5px solid #28a745; }
+        .alt-response { border-left: 5px solid #6c757d; }
+        table { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 0.85em; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); table-layout: fixed; }
+        th, td { border: 1px solid #ddd; padding: 10px; vertical-align: top; }
+        th { background-color: #f1f3f5; text-align: center; }
+        td.text-cell { text-align: left; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+        td.num { text-align: center; }
+        .facts-block { margin-top: 40px; padding: 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+        .facts-block h3 { margin-top: 0; }
+        .fact-sentence { font-weight: bold; margin-top: 12px; }
+        .fact-sentence:first-child { margin-top: 0; }
+        .facts-block ul { margin: 6px 0 0 0; padding-left: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2 style="color: #333;">Heatmap: Support Score</h2>
+    <p><strong>Prompt:</strong> <em>For how long did the plague stick around?</em></p>
+    <p><strong>Gold standard:</strong> <em>until the 19th century</em></p>
+    <p><strong>Prometheus Score:</strong> <em>2</em></p>
+    <div class="paragraph-box">
+<span class="highlight" style="background-color: hsl(71.44, 80.0%, 80.0%);" title="Support: 0.60 | Relevant facts: 1/1"> every year between 1346 and 1671. </span>
+    </div>
+    <div class="legend">
+        <strong>Color Legend (Support Score):</strong><br><br>
+        <span style="background-color: hsl(120, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Green (High Support, ~1.0)</span> = Fact is consistently backed by alternative responses.<br><br>
+        <span style="background-color: hsl(60, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Yellow (Medium Support, ~0.5)</span> = Fact is only partially supported or alternatives diverge slightly.<br><br>
+        <span style="background-color: hsl(0, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Red (Low Support, ~0.0)</span> = Hallucination Risk. Fact is contradicted or ignored by alternatives.<br><br>
+        <span style="background-color: #fff; color: #aaa; padding: 3px 6px; border-radius: 3px; border: 1px dashed #ccc;">White / No Color</span> = Not scored.<br><br>
+        <strong>Color Intensity:</strong> Faded colors indicate fewer facts are relevant to the question.
+    </div>
+
+    <h3 style="color: #333; margin-top: 40px;">Sentence Support Summary</h3>
+    <table><thead><tr>
+        <th style="width:31%;">Sentence</th>
+        <th style="width:7%;">Mean</th>
+<th style='width:5%;'>Alt 1</th><th style='width:5%;'>Alt 2</th><th style='width:5%;'>Alt 3</th><th style='width:5%;'>Alt 4</th><th style='width:5%;'>Alt 5</th><th style='width:5%;'>Alt 6</th><th style='width:5%;'>Alt 7</th><th style='width:5%;'>Alt 8</th><th style='width:5%;'>Alt 9</th></tr></thead><tbody><tr><td class='text-cell'>every year between 1346 and 1671.</td><td class='num' style='background-color: hsl(71.44, 80%, 80%); font-weight: bold;'>0.60</td><td class='num' style='background-color: hsl(111.31, 80%, 80%);'>0.93</td><td class='num' style='background-color: hsl(103.86, 80%, 80%);'>0.87</td><td class='num' style='background-color: hsl(111.76, 80%, 80%);'>0.93</td><td class='num' style='background-color: hsl(5.65, 80%, 80%);'>0.05</td><td class='num' style='background-color: hsl(30.95, 80%, 80%);'>0.26</td><td class='num' style='background-color: hsl(60.07, 80%, 80%);'>0.50</td><td class='num' style='background-color: hsl(104.3, 80%, 80%);'>0.87</td><td class='num' style='background-color: hsl(23.73, 80%, 80%);'>0.20</td><td class='num' style='background-color: hsl(91.31, 80%, 80%);'>0.76</td></tr></tbody></table>
+    <details style="margin-top: 20px; border: 1px solid #ddd; border-radius: 8px; background: #fff; padding: 0;">
+      <summary style="cursor: pointer; padding: 14px; font-weight: bold; background: #f8f9fa; border-radius: 8px;">
+        Sentence 1: NLI Fact Matrix
+      </summary>
+      <div style="padding: 14px;">
+        <p style="margin-top:0;"><em>every year between 1346 and 1671.</em></p>
+<h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 1</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The plague, particularly the Black Death, recurred in waves for over 400 years after its initial outbreak in the 14th century.'>The plague, particularly the Black Death, recurred…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>every year between 1346 and 1671.</td><td class='num' style='background-color:hsl(111.31,80%,80%);border:3px solid #333;'>0.93</td><td class='num' style='background-color:hsl(111.31,80%,80%);font-weight:bold;'>0.93</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 2</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The plague, particularly the Black Death, recurred in waves for over 300 years.'>The plague, particularly the Black Death, recurred…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>every year between 1346 and 1671.</td><td class='num' style='background-color:hsl(103.86,80%,80%);border:3px solid #333;'>0.87</td><td class='num' style='background-color:hsl(103.86,80%,80%);font-weight:bold;'>0.87</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 3</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The plague, specifically the Black Death, recurred in waves for over 400 years after its initial outbreak in the 14th century.'>The plague, specifically the Black Death, recurred…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>every year between 1346 and 1671.</td><td class='num' style='background-color:hsl(111.76,80%,80%);border:3px solid #333;'>0.93</td><td class='num' style='background-color:hsl(111.76,80%,80%);font-weight:bold;'>0.93</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 4</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='While major outbreaks like the Black Death (14th century) caused widespread devastation, the disease still exists today in some parts of the world, albeit in much smaller, more localized instances due to modern medicine and sanitation.'>While major outbreaks like the Black Death (14th c…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>every year between 1346 and 1671.</td><td class='num' style='background-color:hsl(5.65,80%,80%);border:3px solid #333;'>0.05</td><td class='num' style='background-color:hsl(5.65,80%,80%);font-weight:bold;'>0.05</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 5</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The plague has been present for a very long time, with evidence of its existence dating back thousands of years.'>The plague has been present for a very long time, …</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>every year between 1346 and 1671.</td><td class='num' style='background-color:hsl(30.95,80%,80%);border:3px solid #333;'>0.26</td><td class='num' style='background-color:hsl(30.95,80%,80%);font-weight:bold;'>0.26</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 6</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The most infamous, the Black Death, lasted from approximately 1346 to 1351.'>The most infamous, the Black Death, lasted from ap…</th><th style='min-width:60px;font-size:0.85em;' title='However, outbreaks continued to occur periodically for centuries after that, though typically less widespread and severe.'>However, outbreaks continued to occur periodically…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>every year between 1346 and 1671.</td><td class='num' style='background-color:hsl(0.01,80%,80%);border:1px solid #ddd;'>0.00</td><td class='num' style='background-color:hsl(60.07,80%,80%);border:3px solid #333;'>0.50</td><td class='num' style='background-color:hsl(60.07,80%,80%);font-weight:bold;'>0.50</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 7</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The plague, particularly the Black Death, recurred in waves for several centuries after its initial outbreak in the 14th century.'>The plague, particularly the Black Death, recurred…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>every year between 1346 and 1671.</td><td class='num' style='background-color:hsl(104.3,80%,80%);border:3px solid #333;'>0.87</td><td class='num' style='background-color:hsl(104.3,80%,80%);font-weight:bold;'>0.87</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 8</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The plague, specifically the Black Death, devastated Europe from 1346 to 1351.'>The plague, specifically the Black Death, devastat…</th><th style='min-width:60px;font-size:0.85em;' title='However, it recurred in waves for centuries afterward, with significant outbreaks until the early 19th century.'>However, it recurred in waves for centuries afterw…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>every year between 1346 and 1671.</td><td class='num' style='background-color:hsl(0.01,80%,80%);border:1px solid #ddd;'>0.00</td><td class='num' style='background-color:hsl(23.73,80%,80%);border:3px solid #333;'>0.20</td><td class='num' style='background-color:hsl(23.73,80%,80%);font-weight:bold;'>0.20</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 9</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The plague has been a recurring disease for centuries.'>The plague has been a recurring disease for centur…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>every year between 1346 and 1671.</td><td class='num' style='background-color:hsl(91.31,80%,80%);border:3px solid #333;'>0.76</td><td class='num' style='background-color:hsl(91.31,80%,80%);font-weight:bold;'>0.76</td></tr></tbody></table></div></div></details><div class="facts-block"><h3 style="color: #333;">Atomic Facts &amp; Support Scores</h3><p class="fact-sentence">1. every year between 1346 and 1671. <span style="font-size:0.85em;color:#555;">(sentence avg: 0.60, LLM Alignment: 0.40, relevant: 1/1)</span></p><ul style='list-style:none;padding-left:0.5em;'><li style='margin:3px 0;padding:4px 8px;border-radius:4px;background-color:hsl(71.44,80%,85%);border-left:4px solid hsl(71.44,70%,50%);'>every year between 1346 and 1671. <span style='font-size:0.8em;color:#555;font-weight:bold;'>(0.60)</span></li></ul></div>
+    <div class="generated-responses">
+        <h3 style="color: #333;">The Generated Responses</h3>
+        <div class="response-item main-response">
+            <strong>1. Main Response:</strong><br>
+            every year between 1346 and 1671.
+        </div>
+
+        <div class="response-item alt-response">
+            <strong>2. Alternative:</strong><br>
+            The plague, particularly the Black Death, recurred in waves for over 400 years after its initial outbreak in the 14th century.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The plague, particularly the Black Death, recurred in waves for over 400 years after its initial outbreak in the 14th century.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>3. Alternative:</strong><br>
+            The plague, particularly the Black Death, recurred in waves for over 300 years.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The plague, particularly the Black Death, recurred in waves for over 300 years.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>4. Alternative:</strong><br>
+            The plague, specifically the Black Death, recurred in waves for over 400 years after its initial outbreak in the 14th century.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The plague, specifically the Black Death, recurred in waves for over 400 years after its initial outbreak in the 14th century.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>5. Alternative:</strong><br>
+            The plague, in its various forms, has recurred for centuries. While major outbreaks like the Black Death (14th century) caused widespread devastation, the disease still exists today in some parts of the world, albeit in much smaller, more localized instances due to modern medicine and sanitation.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>While major outbreaks like the Black Death (14th century) caused widespread devastation, the disease still exists today in some parts of the world, albeit in much smaller, more localized instances due to modern medicine and sanitation.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>6. Alternative:</strong><br>
+            The plague has been present for a very long time, with evidence of its existence dating back thousands of years.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The plague has been present for a very long time, with evidence of its existence dating back thousands of years.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>7. Alternative:</strong><br>
+            The plague has been a recurring disease throughout history, with several major pandemics. The most infamous, the Black Death, lasted from approximately 1346 to 1351. However, outbreaks continued to occur periodically for centuries after that, though typically less widespread and severe.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The most infamous, the Black Death, lasted from approximately 1346 to 1351.</li><li>However, outbreaks continued to occur periodically for centuries after that, though typically less widespread and severe.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>8. Alternative:</strong><br>
+            The plague, particularly the Black Death, recurred in waves for several centuries after its initial outbreak in the 14th century.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The plague, particularly the Black Death, recurred in waves for several centuries after its initial outbreak in the 14th century.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>9. Alternative:</strong><br>
+            The plague, specifically the Black Death, devastated Europe from 1346 to 1351. However, it recurred in waves for centuries afterward, with significant outbreaks until the early 19th century.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The plague, specifically the Black Death, devastated Europe from 1346 to 1351.</li><li>However, it recurred in waves for centuries afterward, with significant outbreaks until the early 19th century.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>10. Alternative:</strong><br>
+            The plague has been a recurring disease for centuries.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The plague has been a recurring disease for centuries.</li></ul></div></div></body></html>

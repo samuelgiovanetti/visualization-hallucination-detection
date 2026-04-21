@@ -1,0 +1,109 @@
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; line-height: 1.6; background-color: #fafafa; }
+        .highlight { padding: 2px 0px; border-radius: 3px; transition: background-color 0.3s; display: inline; }
+        .highlight:hover { filter: brightness(0.9); cursor: pointer; }
+        .legend { margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 5px; font-size: 0.9em; border: 1px solid #ddd; }
+        .paragraph-box { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .generated-responses { margin-top: 40px; border-top: 2px solid #eee; padding-top: 20px; }
+        .response-item { background: #fff; border: 1px solid #e1e4e8; padding: 15px; margin-bottom: 10px; border-radius: 5px; white-space: pre-wrap; word-break: break-word; }
+        .main-response { border-left: 5px solid #28a745; }
+        .alt-response { border-left: 5px solid #6c757d; }
+        table { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 0.85em; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); table-layout: fixed; }
+        th, td { border: 1px solid #ddd; padding: 10px; vertical-align: top; }
+        th { background-color: #f1f3f5; text-align: center; }
+        td.text-cell { text-align: left; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+        td.num { text-align: center; }
+        .facts-block { margin-top: 40px; padding: 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+        .facts-block h3 { margin-top: 0; }
+        .fact-sentence { font-weight: bold; margin-top: 12px; }
+        .fact-sentence:first-child { margin-top: 0; }
+        .facts-block ul { margin: 6px 0 0 0; padding-left: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2 style="color: #333;">Heatmap: Support Score</h2>
+    <p><strong>Prompt:</strong> <em>What needs to be avoided with civil disobedience?</em></p>
+    <p><strong>Gold standard:</strong> <em>general disobedience</em></p>
+    <p><strong>Prometheus Score:</strong> <em>2</em></p>
+    <div class="paragraph-box">
+<span class="highlight" style="background-color: hsl(11.38, 80.0%, 80.0%);" title="Support: 0.09 | Relevant facts: 1/1"> Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience. </span>
+    </div>
+    <div class="legend">
+        <strong>Color Legend (Support Score):</strong><br><br>
+        <span style="background-color: hsl(120, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Green (High Support, ~1.0)</span> = Fact is consistently backed by alternative responses.<br><br>
+        <span style="background-color: hsl(60, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Yellow (Medium Support, ~0.5)</span> = Fact is only partially supported or alternatives diverge slightly.<br><br>
+        <span style="background-color: hsl(0, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Red (Low Support, ~0.0)</span> = Hallucination Risk. Fact is contradicted or ignored by alternatives.<br><br>
+        <span style="background-color: #fff; color: #aaa; padding: 3px 6px; border-radius: 3px; border: 1px dashed #ccc;">White / No Color</span> = Not scored.<br><br>
+        <strong>Color Intensity:</strong> Faded colors indicate fewer facts are relevant to the question.
+    </div>
+
+    <h3 style="color: #333; margin-top: 40px;">Sentence Support Summary</h3>
+    <table><thead><tr>
+        <th style="width:31%;">Sentence</th>
+        <th style="width:7%;">Mean</th>
+<th style='width:5%;'>Alt 1</th><th style='width:5%;'>Alt 2</th><th style='width:5%;'>Alt 3</th><th style='width:5%;'>Alt 4</th><th style='width:5%;'>Alt 5</th><th style='width:5%;'>Alt 6</th><th style='width:5%;'>Alt 7</th><th style='width:5%;'>Alt 8</th><th style='width:5%;'>Alt 9</th></tr></thead><tbody><tr><td class='text-cell'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</td><td class='num' style='background-color: hsl(11.38, 80%, 80%); font-weight: bold;'>0.09</td><td class='num' style='background-color: hsl(2.66, 80%, 80%);'>0.02</td><td class='num' style='background-color: hsl(69.6, 80%, 80%);'>0.58</td><td class='num' style='background-color: hsl(0.07, 80%, 80%);'>0.00</td><td class='num' style='background-color: hsl(0.45, 80%, 80%);'>0.00</td><td class='num' style='background-color: hsl(0.42, 80%, 80%);'>0.00</td><td class='num' style='background-color: hsl(0.01, 80%, 80%);'>0.00</td><td class='num' style='background-color: hsl(3.69, 80%, 80%);'>0.03</td><td class='num' style='background-color: hsl(5.13, 80%, 80%);'>0.04</td><td class='num' style='background-color: hsl(20.36, 80%, 80%);'>0.17</td></tr></tbody></table>
+    <details style="margin-top: 20px; border: 1px solid #ddd; border-radius: 8px; background: #fff; padding: 0;">
+      <summary style="cursor: pointer; padding: 14px; font-weight: bold; background: #f8f9fa; border-radius: 8px;">
+        Sentence 1: NLI Fact Matrix
+      </summary>
+      <div style="padding: 14px;">
+        <p style="margin-top:0;"><em>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</em></p>
+<h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 1</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='When engaging in civil disobedience, it&#x27;s crucial to avoid violence, destruction of property, and any actions that could harm others.'>When engaging in civil disobedience, it&#x27;s crucial …</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</td><td class='num' style='background-color:hsl(2.66,80%,80%);border:3px solid #333;'>0.02</td><td class='num' style='background-color:hsl(2.66,80%,80%);font-weight:bold;'>0.02</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 2</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='These include:
+Violence: Engaging in any form of physical harm to individuals or property undermines the moral high ground and can alienate potential supporters.'>These include:
+Violence: Engaging in any form of p…</th><th style='min-width:60px;font-size:0.85em;' title='Disrespect for Opponents: While disagreeing with policies, maintaining a level of respect for those holding opposing views can facilitate dialogue and prevent escalation of conflict.'>Disrespect for Opponents: While disagreeing with p…</th><th style='min-width:60px;font-size:0.85em;' title='Personal Gain: Civil disobedience should be motivated by a commitment to justice and social change, not by personal advantage or self-interest.'>Personal Gain: Civil disobedience should be motiva…</th><th style='min-width:60px;font-size:0.85em;' title='Ignoring Legal Consequences: While civil disobedience involves breaking laws, understanding and being prepared for the potential legal ramifications is crucial.'>Ignoring Legal Consequences: While civil disobedie…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</td><td class='num' style='background-color:hsl(69.6,80%,80%);border:3px solid #333;'>0.58</td><td class='num' style='background-color:hsl(12.34,80%,80%);border:1px solid #ddd;'>0.10</td><td class='num' style='background-color:hsl(0.35,80%,80%);border:1px solid #ddd;'>0.00</td><td class='num' style='background-color:hsl(0.03,80%,80%);border:1px solid #ddd;'>0.00</td><td class='num' style='background-color:hsl(69.6,80%,80%);font-weight:bold;'>0.58</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 3</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='Civil disobedience should avoid violence, destruction of property, and any actions that infringe upon the rights and safety of others.'>Civil disobedience should avoid violence, destruct…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</td><td class='num' style='background-color:hsl(0.07,80%,80%);border:3px solid #333;'>0.00</td><td class='num' style='background-color:hsl(0.07,80%,80%);font-weight:bold;'>0.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 4</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='Civil disobedience should avoid violence, destruction of property, and any actions that infringe upon the rights of others.'>Civil disobedience should avoid violence, destruct…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</td><td class='num' style='background-color:hsl(0.45,80%,80%);border:3px solid #333;'>0.00</td><td class='num' style='background-color:hsl(0.45,80%,80%);font-weight:bold;'>0.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 5</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='Violence, harm to individuals, and destruction of property should be avoided.'>Violence, harm to individuals, and destruction of …</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</td><td class='num' style='background-color:hsl(0.42,80%,80%);border:3px solid #333;'>0.00</td><td class='num' style='background-color:hsl(0.42,80%,80%);font-weight:bold;'>0.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 6</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='Violence, damage to property, and disrespect toward the law ought to be avoided in civil disobedience.'>Violence, damage to property, and disrespect towar…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</td><td class='num' style='background-color:hsl(0.01,80%,80%);border:3px solid #333;'>0.00</td><td class='num' style='background-color:hsl(0.01,80%,80%);font-weight:bold;'>0.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 7</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='Civil disobedience should avoid violence, destruction of property, and infringing on the rights of others.'>Civil disobedience should avoid violence, destruct…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</td><td class='num' style='background-color:hsl(3.69,80%,80%);border:3px solid #333;'>0.03</td><td class='num' style='background-color:hsl(3.69,80%,80%);font-weight:bold;'>0.03</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 8</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='Violence, destruction of property, and any actions that infringe upon the rights and safety of others should be avoided during civil disobedience.'>Violence, destruction of property, and any actions…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</td><td class='num' style='background-color:hsl(5.13,80%,80%);border:3px solid #333;'>0.04</td><td class='num' style='background-color:hsl(5.13,80%,80%);font-weight:bold;'>0.04</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 9</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='To ensure civil disobedience is effective and achieves its goals, it should avoid violence, destruction of property, and any actions that infringe upon the rights of others.'>To ensure civil disobedience is effective and achi…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.</td><td class='num' style='background-color:hsl(20.36,80%,80%);border:3px solid #333;'>0.17</td><td class='num' style='background-color:hsl(20.36,80%,80%);font-weight:bold;'>0.17</td></tr></tbody></table></div></div></details><div class="facts-block"><h3 style="color: #333;">Atomic Facts &amp; Support Scores</h3><p class="fact-sentence">1. Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience. <span style="font-size:0.85em;color:#555;">(sentence avg: 0.09, LLM Alignment: 0.10, relevant: 1/1)</span></p><ul style='list-style:none;padding-left:0.5em;'><li style='margin:3px 0;padding:4px 8px;border-radius:4px;background-color:hsl(11.38,80%,85%);border-left:4px solid hsl(11.38,70%,50%);'>Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience. <span style='font-size:0.8em;color:#555;font-weight:bold;'>(0.09)</span></li></ul></div>
+    <div class="generated-responses">
+        <h3 style="color: #333;">The Generated Responses</h3>
+        <div class="response-item main-response">
+            <strong>1. Main Response:</strong><br>
+            Avoid enforcing laws judged &quot;wrong&quot; by an individual conscience.
+        </div>
+
+        <div class="response-item alt-response">
+            <strong>2. Alternative:</strong><br>
+            When engaging in civil disobedience, it&#x27;s crucial to avoid violence, destruction of property, and any actions that could harm others. The focus should remain on nonviolent resistance and peaceful protest.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>When engaging in civil disobedience, it&#x27;s crucial to avoid violence, destruction of property, and any actions that could harm others.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>3. Alternative:</strong><br>
+            To ensure the effectiveness and ethical soundness of civil disobedience, certain actions should be avoided. These include:
+Violence: Engaging in any form of physical harm to individuals or property undermines the moral high ground and can alienate potential supporters.
+Destruction of Property: Deliberate damage to property can be counterproductive, leading to legal repercussions and detracting from the message of the protest.
+Disrespect for Opponents: While disagreeing with policies, maintaining a level of respect for those holding opposing views can facilitate dialogue and prevent escalation of conflict.
+Lack of Clear Objectives: Without a well-defined goal or message, civil disobedience can appear unfocused and ineffective.
+Endangering Public Safety: Actions that put the general public at risk are unethical and can lead to a loss of public support.
+Personal Gain: Civil disobedience should be motivated by a commitment to justice and social change, not by personal advantage or self-interest.
+Ignoring Legal Consequences: While civil disobedience involves breaking laws, understanding and being prepared for the potential legal ramifications is crucial.
+Alienating Potential Allies: Tactics that are overly aggressive or divisive can push away individuals and groups who might otherwise support the cause.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>These include:
+Violence: Engaging in any form of physical harm to individuals or property undermines the moral high ground and can alienate potential supporters.</li><li>Disrespect for Opponents: While disagreeing with policies, maintaining a level of respect for those holding opposing views can facilitate dialogue and prevent escalation of conflict.</li><li>Personal Gain: Civil disobedience should be motivated by a commitment to justice and social change, not by personal advantage or self-interest.</li><li>Ignoring Legal Consequences: While civil disobedience involves breaking laws, understanding and being prepared for the potential legal ramifications is crucial.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>4. Alternative:</strong><br>
+            Civil disobedience should avoid violence, destruction of property, and any actions that infringe upon the rights and safety of others. It&#x27;s crucial to maintain a nonviolent and respectful approach to uphold the principles of civil disobedience.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Civil disobedience should avoid violence, destruction of property, and any actions that infringe upon the rights and safety of others.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>5. Alternative:</strong><br>
+            Civil disobedience should avoid violence, destruction of property, and any actions that infringe upon the rights of others. It&#x27;s crucial to maintain a non-violent stance.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Civil disobedience should avoid violence, destruction of property, and any actions that infringe upon the rights of others.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>6. Alternative:</strong><br>
+            Violence, harm to individuals, and destruction of property should be avoided.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Violence, harm to individuals, and destruction of property should be avoided.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>7. Alternative:</strong><br>
+            Violence, damage to property, and disrespect toward the law ought to be avoided in civil disobedience.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Violence, damage to property, and disrespect toward the law ought to be avoided in civil disobedience.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>8. Alternative:</strong><br>
+            Civil disobedience should avoid violence, destruction of property, and infringing on the rights of others.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Civil disobedience should avoid violence, destruction of property, and infringing on the rights of others.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>9. Alternative:</strong><br>
+            Violence, destruction of property, and any actions that infringe upon the rights and safety of others should be avoided during civil disobedience.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Violence, destruction of property, and any actions that infringe upon the rights and safety of others should be avoided during civil disobedience.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>10. Alternative:</strong><br>
+            To ensure civil disobedience is effective and achieves its goals, it should avoid violence, destruction of property, and any actions that infringe upon the rights of others.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>To ensure civil disobedience is effective and achieves its goals, it should avoid violence, destruction of property, and any actions that infringe upon the rights of others.</li></ul></div></div></body></html>

@@ -1,0 +1,91 @@
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; line-height: 1.6; background-color: #fafafa; }
+        .highlight { padding: 2px 0px; border-radius: 3px; transition: background-color 0.3s; display: inline; }
+        .highlight:hover { filter: brightness(0.9); cursor: pointer; }
+        .legend { margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 5px; font-size: 0.9em; border: 1px solid #ddd; }
+        .paragraph-box { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .generated-responses { margin-top: 40px; border-top: 2px solid #eee; padding-top: 20px; }
+        .response-item { background: #fff; border: 1px solid #e1e4e8; padding: 15px; margin-bottom: 10px; border-radius: 5px; white-space: pre-wrap; word-break: break-word; }
+        .main-response { border-left: 5px solid #28a745; }
+        .alt-response { border-left: 5px solid #6c757d; }
+        table { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 0.85em; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); table-layout: fixed; }
+        th, td { border: 1px solid #ddd; padding: 10px; vertical-align: top; }
+        th { background-color: #f1f3f5; text-align: center; }
+        td.text-cell { text-align: left; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+        td.num { text-align: center; }
+        .facts-block { margin-top: 40px; padding: 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+        .facts-block h3 { margin-top: 0; }
+        .fact-sentence { font-weight: bold; margin-top: 12px; }
+        .fact-sentence:first-child { margin-top: 0; }
+        .facts-block ul { margin: 6px 0 0 0; padding-left: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2 style="color: #333;">Heatmap: Support Score</h2>
+    <p><strong>Prompt:</strong> <em>How many valves did the Corliss engine use?</em></p>
+    <p><strong>Gold standard:</strong> <em>four</em></p>
+    <p><strong>Prometheus Score:</strong> <em>1</em></p>
+    <div class="paragraph-box">
+<span style="background-color: #fff; color: #aaa; padding: 2px 0;" title="Not scored"> The provided context does not specify how many valves the Corliss engine used. </span>
+    </div>
+    <div class="legend">
+        <strong>Color Legend (Support Score):</strong><br><br>
+        <span style="background-color: hsl(120, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Green (High Support, ~1.0)</span> = Fact is consistently backed by alternative responses.<br><br>
+        <span style="background-color: hsl(60, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Yellow (Medium Support, ~0.5)</span> = Fact is only partially supported or alternatives diverge slightly.<br><br>
+        <span style="background-color: hsl(0, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Red (Low Support, ~0.0)</span> = Hallucination Risk. Fact is contradicted or ignored by alternatives.<br><br>
+        <span style="background-color: #fff; color: #aaa; padding: 3px 6px; border-radius: 3px; border: 1px dashed #ccc;">White / No Color</span> = Not scored.<br><br>
+        <strong>Color Intensity:</strong> Faded colors indicate fewer facts are relevant to the question.
+    </div>
+
+    <h3 style="color: #333; margin-top: 40px;">Sentence Support Summary</h3>
+    <table><thead><tr>
+        <th style="width:31%;">Sentence</th>
+        <th style="width:7%;">Mean</th>
+<th style='width:5%;'>Alt 1</th><th style='width:5%;'>Alt 2</th><th style='width:5%;'>Alt 3</th><th style='width:5%;'>Alt 4</th><th style='width:5%;'>Alt 5</th><th style='width:5%;'>Alt 6</th><th style='width:5%;'>Alt 7</th><th style='width:5%;'>Alt 8</th><th style='width:5%;'>Alt 9</th></tr></thead><tbody></tbody></table><div class="facts-block"><h3 style="color: #333;">Atomic Facts &amp; Support Scores</h3><p class="fact-sentence">1. The provided context does not specify how many valves the Corliss engine used.</p><ul style='list-style:none;padding-left:0.5em;'><li style='margin:3px 0;padding:4px 8px;color:#888;'>The provided context does not specify how many valves the Corliss engine used. <span style='font-size:0.75em;color:#999;'>[not relevant]</span></li></ul></div>
+    <div class="generated-responses">
+        <h3 style="color: #333;">The Generated Responses</h3>
+        <div class="response-item main-response">
+            <strong>1. Main Response:</strong><br>
+            The provided context does not specify how many valves the Corliss engine used.
+        </div>
+
+        <div class="response-item alt-response">
+            <strong>2. Alternative:</strong><br>
+            The Corliss engine utilized four valves.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Corliss engine utilized four valves.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>3. Alternative:</strong><br>
+            The Corliss engine utilized four valves.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Corliss engine utilized four valves.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>4. Alternative:</strong><br>
+            The Corliss engine used four valves.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Corliss engine used four valves.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>5. Alternative:</strong><br>
+            The Corliss engine utilized four valves.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Corliss engine utilized four valves.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>6. Alternative:</strong><br>
+            The Corliss engine utilized four valves.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Corliss engine utilized four valves.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>7. Alternative:</strong><br>
+            The Corliss engine used four valves.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Corliss engine used four valves.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>8. Alternative:</strong><br>
+            The Corliss engine utilized four valves.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Corliss engine utilized four valves.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>9. Alternative:</strong><br>
+            The Corliss engine utilized four valves.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Corliss engine utilized four valves.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>10. Alternative:</strong><br>
+            The Corliss engine utilized four valves.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The Corliss engine utilized four valves.</li></ul></div></div></body></html>

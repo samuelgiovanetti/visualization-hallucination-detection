@@ -1,0 +1,129 @@
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; line-height: 1.6; background-color: #fafafa; }
+        .highlight { padding: 2px 0px; border-radius: 3px; transition: background-color 0.3s; display: inline; }
+        .highlight:hover { filter: brightness(0.9); cursor: pointer; }
+        .legend { margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 5px; font-size: 0.9em; border: 1px solid #ddd; }
+        .paragraph-box { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .generated-responses { margin-top: 40px; border-top: 2px solid #eee; padding-top: 20px; }
+        .response-item { background: #fff; border: 1px solid #e1e4e8; padding: 15px; margin-bottom: 10px; border-radius: 5px; white-space: pre-wrap; word-break: break-word; }
+        .main-response { border-left: 5px solid #28a745; }
+        .alt-response { border-left: 5px solid #6c757d; }
+        table { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 0.85em; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); table-layout: fixed; }
+        th, td { border: 1px solid #ddd; padding: 10px; vertical-align: top; }
+        th { background-color: #f1f3f5; text-align: center; }
+        td.text-cell { text-align: left; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+        td.num { text-align: center; }
+        .facts-block { margin-top: 40px; padding: 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+        .facts-block h3 { margin-top: 0; }
+        .fact-sentence { font-weight: bold; margin-top: 12px; }
+        .fact-sentence:first-child { margin-top: 0; }
+        .facts-block ul { margin: 6px 0 0 0; padding-left: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2 style="color: #333;">Heatmap: Support Score</h2>
+    <p><strong>Prompt:</strong> <em>Which areas of Northern Europe practiced those religions?</em></p>
+    <p><strong>Gold standard:</strong> <em>Germany and Scandinavia</em></p>
+    <p><strong>Prometheus Score:</strong> <em>2</em></p>
+    <div class="paragraph-box">
+<span class="highlight" style="background-color: hsl(119.71, 80.0%, 80.0%);" title="Support: 1.00 | Relevant facts: 1/1"> <span style='color:#aaa; font-weight:normal; font-size:0.85em;'>The answer is </span><strong>Northern Europe.</strong> </span>
+    </div>
+    <div class="legend">
+        <strong>Color Legend (Support Score):</strong><br><br>
+        <span style="background-color: hsl(120, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Green (High Support, ~1.0)</span> = Fact is consistently backed by alternative responses.<br><br>
+        <span style="background-color: hsl(60, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Yellow (Medium Support, ~0.5)</span> = Fact is only partially supported or alternatives diverge slightly.<br><br>
+        <span style="background-color: hsl(0, 80%, 80%); padding: 3px 6px; border-radius: 3px;">Red (Low Support, ~0.0)</span> = Hallucination Risk. Fact is contradicted or ignored by alternatives.<br><br>
+        <span style="background-color: #fff; color: #aaa; padding: 3px 6px; border-radius: 3px; border: 1px dashed #ccc;">White / No Color</span> = Not scored.<br><br>
+        <strong>Color Intensity:</strong> Faded colors indicate fewer facts are relevant to the question.
+    </div>
+
+    <h3 style="color: #333; margin-top: 40px;">Sentence Support Summary</h3>
+    <table><thead><tr>
+        <th style="width:31%;">Sentence</th>
+        <th style="width:7%;">Mean</th>
+<th style='width:5%;'>Alt 1</th><th style='width:5%;'>Alt 2</th><th style='width:5%;'>Alt 3</th><th style='width:5%;'>Alt 4</th><th style='width:5%;'>Alt 5</th><th style='width:5%;'>Alt 6</th><th style='width:5%;'>Alt 7</th><th style='width:5%;'>Alt 8</th><th style='width:5%;'>Alt 9</th></tr></thead><tbody><tr><td class='text-cell'><span style='color:#aaa; font-weight:normal; font-size:0.85em;'>The answer is </span><strong>Northern Europe.</strong></td><td class='num' style='background-color: hsl(119.71, 80%, 80%); font-weight: bold;'>1.00</td><td class='num' style='background-color: hsl(119.85, 80%, 80%);'>1.00</td><td class='num' style='background-color: hsl(119.91, 80%, 80%);'>1.00</td><td class='num' style='background-color: hsl(119.95, 80%, 80%);'>1.00</td><td class='num' style='background-color: hsl(119.95, 80%, 80%);'>1.00</td><td class='num' style='background-color: hsl(119.89, 80%, 80%);'>1.00</td><td class='num' style='background-color: hsl(118.3, 80%, 80%);'>0.99</td><td class='num' style='background-color: hsl(119.81, 80%, 80%);'>1.00</td><td class='num' style='background-color: hsl(119.87, 80%, 80%);'>1.00</td><td class='num' style='background-color: hsl(119.85, 80%, 80%);'>1.00</td></tr></tbody></table>
+    <details style="margin-top: 20px; border: 1px solid #ddd; border-radius: 8px; background: #fff; padding: 0;">
+      <summary style="cursor: pointer; padding: 14px; font-weight: bold; background: #f8f9fa; border-radius: 8px;">
+        Sentence 1: NLI Fact Matrix
+      </summary>
+      <div style="padding: 14px;">
+        <p style="margin-top:0;"><em><span style='color:#aaa; font-weight:normal; font-size:0.85em;'>The answer is </span><strong>Northern Europe.</strong></em></p>
+<h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 1</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='In Northern Europe, the religions practiced historically included Norse paganism across Scandinavia and Iceland, Celtic polytheism in parts of Ireland and Scotland, and Finnic paganism in Finland and Estonia.'>In Northern Europe, the religions practiced histor…</th><th style='min-width:60px;font-size:0.85em;' title='Christianity, specifically Roman Catholicism and later Protestantism, gradually spread throughout the region.'>Christianity, specifically Roman Catholicism and l…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Northern Europe.</td><td class='num' style='background-color:hsl(119.85,80%,80%);border:3px solid #333;'>1.00</td><td class='num' style='background-color:hsl(115.58,80%,80%);border:1px solid #ddd;'>0.96</td><td class='num' style='background-color:hsl(119.85,80%,80%);font-weight:bold;'>1.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 2</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='Northern European areas that practiced those religions include:
+Scandinavia: Denmark, Norway, Sweden
+Baltic States: Estonia, Latvia, Lithuania
+Finland
+Iceland
+Parts of the British Isles: Historically, areas like England and Scotland before Christianization.'>Northern European areas that practiced those relig…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Northern Europe.</td><td class='num' style='background-color:hsl(119.91,80%,80%);border:3px solid #333;'>1.00</td><td class='num' style='background-color:hsl(119.91,80%,80%);font-weight:bold;'>1.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 3</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The religions mentioned were practiced in Northern Europe.'>The religions mentioned were practiced in Northern…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Northern Europe.</td><td class='num' style='background-color:hsl(119.95,80%,80%);border:3px solid #333;'>1.00</td><td class='num' style='background-color:hsl(119.95,80%,80%);font-weight:bold;'>1.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 4</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='Northern European regions that practiced those religions include:
+Scandinavia (Norway, Sweden, Denmark): Predominantly Norse paganism, later Christianity.'>Northern European regions that practiced those rel…</th><th style='min-width:60px;font-size:0.85em;' title='Iceland: Primarily Norse paganism, later Christianity.'>Iceland: Primarily Norse paganism, later Christian…</th><th style='min-width:60px;font-size:0.85em;' title='Finland: Finnish paganism, later Christianity.'>Finland: Finnish paganism, later Christianity.</th><th style='min-width:60px;font-size:0.85em;' title='Baltic States (Estonia, Latvia, Lithuania): Baltic paganism, later Christianity.'>Baltic States (Estonia, Latvia, Lithuania): Baltic…</th><th style='min-width:60px;font-size:0.85em;' title='Parts of present-day Germany (e.g., Saxony): Germanic paganism, later Christianity.'>Parts of present-day Germany (e.g., Saxony): Germa…</th><th style='min-width:60px;font-size:0.85em;' title='Parts of present-day Poland (e.g., Pomerania): West Slavic paganism, later Christianity.'>Parts of present-day Poland (e.g., Pomerania): Wes…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Northern Europe.</td><td class='num' style='background-color:hsl(119.95,80%,80%);border:3px solid #333;'>1.00</td><td class='num' style='background-color:hsl(75.3,80%,80%);border:1px solid #ddd;'>0.63</td><td class='num' style='background-color:hsl(105.78,80%,80%);border:1px solid #ddd;'>0.88</td><td class='num' style='background-color:hsl(119.37,80%,80%);border:1px solid #ddd;'>0.99</td><td class='num' style='background-color:hsl(104.1,80%,80%);border:1px solid #ddd;'>0.87</td><td class='num' style='background-color:hsl(119.27,80%,80%);border:1px solid #ddd;'>0.99</td><td class='num' style='background-color:hsl(119.95,80%,80%);font-weight:bold;'>1.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 5</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='In Northern Europe, the areas that practiced those religions generally include Scandinavia (Denmark, Norway, Sweden), Iceland, and Finland, as well as parts of the Baltic states.'>In Northern Europe, the areas that practiced those…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Northern Europe.</td><td class='num' style='background-color:hsl(119.89,80%,80%);border:3px solid #333;'>1.00</td><td class='num' style='background-color:hsl(119.89,80%,80%);font-weight:bold;'>1.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 6</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The question &quot;Which areas of Northern Europe practiced those religions?&quot;.'>The question &quot;Which areas of Northern Europe pract…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Northern Europe.</td><td class='num' style='background-color:hsl(118.3,80%,80%);border:3px solid #333;'>0.99</td><td class='num' style='background-color:hsl(118.3,80%,80%);font-weight:bold;'>0.99</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 7</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='Norse paganism was prevalent across Scandinavia (modern-day Norway, Sweden, and Denmark) and Iceland before Christianization.'>Norse paganism was prevalent across Scandinavia (m…</th><th style='min-width:60px;font-size:0.85em;' title='Christianity spread throughout Northern Europe over several centuries, eventually becoming the dominant religion.'>Christianity spread throughout Northern Europe ove…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Northern Europe.</td><td class='num' style='background-color:hsl(119.49,80%,80%);border:1px solid #ddd;'>1.00</td><td class='num' style='background-color:hsl(119.81,80%,80%);border:3px solid #333;'>1.00</td><td class='num' style='background-color:hsl(119.81,80%,80%);font-weight:bold;'>1.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 8</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='In Northern Europe, the areas that practiced those religions generally include Scandinavia (Norway, Sweden, Denmark), Finland, Iceland, and parts of the Baltic states (Estonia, Latvia, Lithuania).'>In Northern Europe, the areas that practiced those…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Northern Europe.</td><td class='num' style='background-color:hsl(119.87,80%,80%);border:3px solid #333;'>1.00</td><td class='num' style='background-color:hsl(119.87,80%,80%);font-weight:bold;'>1.00</td></tr></tbody></table></div><h4 style='margin-top:18px;margin-bottom:6px;'>vs Alternative 9</h4><div style='overflow-x:auto;'><table style='font-size:0.78em;table-layout:auto;width:auto;min-width:100%;'><thead><tr><th style='text-align:left;min-width:200px;'>Main Fact ↓ \ Alt Fact →</th><th style='min-width:60px;font-size:0.85em;' title='The areas of Northern Europe that practiced those religions include:
+Scandinavia: This encompasses modern-day Norway, Sweden, and Denmark.'>The areas of Northern Europe that practiced those …</th><th style='min-width:60px;font-size:0.85em;' title='Iceland: The island nation in the North Atlantic.'>Iceland: The island nation in the North Atlantic.</th><th style='min-width:60px;font-size:0.85em;' title='Parts of the British Isles: Specifically, areas inhabited by Norse settlers, such as parts of England (Danelaw), Scotland, and Ireland.'>Parts of the British Isles: Specifically, areas in…</th><th style='min-width:60px;'>Matched</th></tr></thead><tbody><tr><td style='text-align:left;font-weight:500;'>Northern Europe.</td><td class='num' style='background-color:hsl(119.85,80%,80%);border:3px solid #333;'>1.00</td><td class='num' style='background-color:hsl(91.51,80%,80%);border:1px solid #ddd;'>0.76</td><td class='num' style='background-color:hsl(67.85,80%,80%);border:1px solid #ddd;'>0.57</td><td class='num' style='background-color:hsl(119.85,80%,80%);font-weight:bold;'>1.00</td></tr></tbody></table></div></div></details><div class="facts-block"><h3 style="color: #333;">Atomic Facts &amp; Support Scores</h3><p class="fact-sentence">1. <span style='color:#aaa; font-weight:normal; font-size:0.85em;'>The answer is </span><strong>Northern Europe.</strong> <span style="font-size:0.85em;color:#555;">(sentence avg: 1.00, LLM Alignment: 0.10, relevant: 1/1)</span></p><ul style='list-style:none;padding-left:0.5em;'><li style='margin:3px 0;padding:4px 8px;border-radius:4px;background-color:hsl(119.71,80%,85%);border-left:4px solid hsl(119.71,70%,50%);'><span style='color:#aaa; font-weight:normal; font-size:0.85em;'>The answer is </span><strong>Northern Europe.</strong> <span style='font-size:0.8em;color:#555;font-weight:bold;'>(1.00)</span></li></ul></div>
+    <div class="generated-responses">
+        <h3 style="color: #333;">The Generated Responses</h3>
+        <div class="response-item main-response">
+            <strong>1. Main Response:</strong><br>
+            <span style='color:#aaa; font-weight:normal; font-size:0.85em;'>The answer is </span><strong>Northern Europe.</strong>
+        </div>
+
+        <div class="response-item alt-response">
+            <strong>2. Alternative:</strong><br>
+            In Northern Europe, the religions practiced historically included Norse paganism across Scandinavia and Iceland, Celtic polytheism in parts of Ireland and Scotland, and Finnic paganism in Finland and Estonia. Christianity, specifically Roman Catholicism and later Protestantism, gradually spread throughout the region.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>In Northern Europe, the religions practiced historically included Norse paganism across Scandinavia and Iceland, Celtic polytheism in parts of Ireland and Scotland, and Finnic paganism in Finland and Estonia.</li><li>Christianity, specifically Roman Catholicism and later Protestantism, gradually spread throughout the region.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>3. Alternative:</strong><br>
+            Northern European areas that practiced those religions include:
+Scandinavia: Denmark, Norway, Sweden
+Baltic States: Estonia, Latvia, Lithuania
+Finland
+Iceland
+Parts of the British Isles: Historically, areas like England and Scotland before Christianization.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Northern European areas that practiced those religions include:
+Scandinavia: Denmark, Norway, Sweden
+Baltic States: Estonia, Latvia, Lithuania
+Finland
+Iceland
+Parts of the British Isles: Historically, areas like England and Scotland before Christianization.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>4. Alternative:</strong><br>
+            The religions mentioned were practiced in Northern Europe.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The religions mentioned were practiced in Northern Europe.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>5. Alternative:</strong><br>
+            Northern European regions that practiced those religions include:
+Scandinavia (Norway, Sweden, Denmark): Predominantly Norse paganism, later Christianity.
+Iceland: Primarily Norse paganism, later Christianity.
+Finland: Finnish paganism, later Christianity.
+Baltic States (Estonia, Latvia, Lithuania): Baltic paganism, later Christianity.
+Parts of present-day Germany (e.g., Saxony): Germanic paganism, later Christianity.
+Parts of present-day Poland (e.g., Pomerania): West Slavic paganism, later Christianity.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Northern European regions that practiced those religions include:
+Scandinavia (Norway, Sweden, Denmark): Predominantly Norse paganism, later Christianity.</li><li>Iceland: Primarily Norse paganism, later Christianity.</li><li>Finland: Finnish paganism, later Christianity.</li><li>Baltic States (Estonia, Latvia, Lithuania): Baltic paganism, later Christianity.</li><li>Parts of present-day Germany (e.g., Saxony): Germanic paganism, later Christianity.</li><li>Parts of present-day Poland (e.g., Pomerania): West Slavic paganism, later Christianity.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>6. Alternative:</strong><br>
+            In Northern Europe, the areas that practiced those religions generally include Scandinavia (Denmark, Norway, Sweden), Iceland, and Finland, as well as parts of the Baltic states.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>In Northern Europe, the areas that practiced those religions generally include Scandinavia (Denmark, Norway, Sweden), Iceland, and Finland, as well as parts of the Baltic states.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>7. Alternative:</strong><br>
+            The question &quot;Which areas of Northern Europe practiced those religions?&quot; is too vague to answer definitively. Please specify which religions you are referring to.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The question &quot;Which areas of Northern Europe practiced those religions?&quot;.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>8. Alternative:</strong><br>
+            In Northern Europe, the religions practiced were primarily Norse paganism and, eventually, Christianity.
+Norse paganism was prevalent across Scandinavia (modern-day Norway, Sweden, and Denmark) and Iceland before Christianization. It also had a presence in areas settled by Norse peoples, such as parts of Britain (e.g., Danelaw), Ireland, and Normandy.
+Christianity spread throughout Northern Europe over several centuries, eventually becoming the dominant religion. This included the Nordic countries, the British Isles, and the Baltic region.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>Norse paganism was prevalent across Scandinavia (modern-day Norway, Sweden, and Denmark) and Iceland before Christianization.</li><li>Christianity spread throughout Northern Europe over several centuries, eventually becoming the dominant religion.</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>9. Alternative:</strong><br>
+            In Northern Europe, the areas that practiced those religions generally include Scandinavia (Norway, Sweden, Denmark), Finland, Iceland, and parts of the Baltic states (Estonia, Latvia, Lithuania).
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>In Northern Europe, the areas that practiced those religions generally include Scandinavia (Norway, Sweden, Denmark), Finland, Iceland, and parts of the Baltic states (Estonia, Latvia, Lithuania).</li></ul></div>
+        <div class="response-item alt-response">
+            <strong>10. Alternative:</strong><br>
+            The areas of Northern Europe that practiced those religions include:
+Scandinavia: This encompasses modern-day Norway, Sweden, and Denmark.
+Iceland: The island nation in the North Atlantic.
+Parts of the British Isles: Specifically, areas inhabited by Norse settlers, such as parts of England (Danelaw), Scotland, and Ireland.
+Coastal regions of the Baltic Sea: Areas with historical Norse influence and settlement.
+<p style='font-size:0.85em;margin:10px 0 0 0;color:#555;'><em>Extracted facts:</em></p><ul><li>The areas of Northern Europe that practiced those religions include:
+Scandinavia: This encompasses modern-day Norway, Sweden, and Denmark.</li><li>Iceland: The island nation in the North Atlantic.</li><li>Parts of the British Isles: Specifically, areas inhabited by Norse settlers, such as parts of England (Danelaw), Scotland, and Ireland.</li></ul></div></div></body></html>
