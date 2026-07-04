@@ -1,14 +1,53 @@
-# Semantic Entropy & Alignment Heatmap
+# HEAT — Hallucination Entropy & Alignment Toolkit
 
-A pipeline that estimates **semantic uncertainty** in LLM answers by sampling multiple completions, extracting atomic facts, aligning alternatives with an **NLI cross-encoder** and the **Hungarian algorithm**, and generating an **HTML heatmap** (green = strong cross-response support, red = higher inconsistency / hallucination risk).
+HEAT is a zero-resource, black-box pipeline for quantifying the factual stability of LLM answers. It requires no access to model internals (logits, hidden states, or weights) — only the ability to sample multiple completions from the model through its normal API. It estimates **semantic uncertainty** by sampling several answers to the same question, decomposing each into atomic facts, cross-checking those facts against each other with an **NLI cross-encoder**, and rendering the result as an **HTML heatmap** (green = strong cross-response support, red = higher inconsistency / hallucination risk).
 
-The pipeline also serves as an evaluation tool by benchmarking the extracted facts against a **Gold Standard**, calibrating classification thresholds with Precision-Recall curves, and comparing the resulting support scores against LLM-as-a-judge scores.
+The pipeline doubles as an evaluation harness: it benchmarks its own fact-level judgments against a **Gold Standard** answer, calibrates classification thresholds with Precision-Recall curves, and correlates its support scores against **LLM-as-a-judge** scores to check how well the black-box signal tracks judgment quality.
 
-## Pipeline Architecture
+This was an independent study at Carnegie Mellon University (Applied Generative AI, Dec 2025 – Apr 2026).
 
-<img width="2708" height="1568" alt="Pipeline Architecture Diagram" src="https://github.com/user-attachments/assets/a46d54c0-41b7-40c1-9705-6ba2213d53ff" />
+## Method
 
-*The diagram illustrates the end-to-end workflow: from sampling LLM completions and extracting atomic facts, to computing NLI entailment matrices, visualizing the support heatmap, and calibrating thresholds using Prometheus validation.*
+1. **Sampling** — for a given question, take the dataset's predicted answer as the "main" answer and sample several additional completions from the same LLM at higher temperature, producing a small population of independent answers to the same question.
+2. **Claim extraction** — split the main answer into sentences and extract atomic facts from each sentence via few-shot prompting, in the style of **FActScore**.
+3. **Relevance filtering** — an LLM call scores each extracted fact for relevance to the question, filtering out conversational filler.
+4. **Deduplication** — near-duplicate facts are collapsed using NLI entailment.
+5. **Cross-checking** — a **DeBERTa-v3 NLI cross-encoder** (`cross-encoder/nli-deberta-v3-large`) builds a support matrix between the main answer's facts and the facts extracted from each sampled alternative.
+6. **Optimal alignment** — the **Hungarian algorithm** (`scipy.optimize.linear_sum_assignment`) computes the optimal one-to-one matching between main-answer facts and alternative-answer facts per sample, so each fact is compared against its best counterpart rather than an arbitrary one.
+7. **Aggregation** — per-fact support scores are aggregated to the sentence level and projected back onto the original answer text as heatmap coloring.
+8. **Calibration** — a **Prometheus-style LLM-as-a-judge** score (1-5) on the gold answer is used as the calibration target: Precision-Recall curves over the NLI support scores yield an optimal classification threshold, and Spearman/Pearson correlation is computed between NLI support and the judge score.
+
+## Results
+
+HEAT's fact-level support scores were validated against LLM-judge (Prometheus-style) labels on 359 "gray-zone" examples — cases the base model got approximately right or ambiguously wrong, where hallucination detection is hardest and most useful:
+
+| Dataset | n | Spearman | Pearson | Agreement with judge |
+|---|---|---|---|---|
+| TriviaQA | 200 | 0.719 | 0.747 | 82.4% |
+| SQuAD | 159 | 0.401 | 0.289 | 70.3% |
+
+TriviaQA's canonical, factoid-style answers give the NLI cross-encoder a cleaner signal. SQuAD's contextual, paraphrase-sensitive answers are harder, and that subset also carries a significant class imbalance (roughly 83% of SQuAD answers were scored as contradictory by the judge), which inflates raw agreement while making correlation less informative — reported here as agreement only for that reason.
+
+These numbers reflect agreement with an LLM judge, not agreement with human-verified ground truth (see Limitations).
+
+## Visualizing claim-level risk
+
+Each processed question produces a standalone HTML heatmap (see `output_heatmaps_triviaqa/` and `output_heatmaps_squad/` for the full generated sets) with:
+- Sentence-level coloring based on cross-sample support scores (green = corroborated, red = unsupported/contradicted).
+- Color saturation tied to the fraction of relevant facts in that sentence.
+- Per-fact support scores, with `[not relevant]` tags for filtered-out facts.
+- Gold-alignment labels (Match / Contradiction / Neutral) against the dataset's gold answer.
+- Expandable NLI matrices showing the fact-by-fact comparison against every sampled alternative.
+- The full text of the main answer plus every sampled alternative, for manual inspection.
+
+Each run also produces an `execution_summary_*.html` rollup: total token usage and processing time, the calibrated PR-curve plot, the calibrated threshold, Spearman/Pearson correlation, NLI support accuracy, and a table of every processed question with links to its individual heatmap.
+
+## Repository contents
+
+- `visualize.py` — the full pipeline (generation, extraction, NLI scoring, Hungarian alignment, calibration, HTML rendering).
+- `requirements.txt` — Python dependencies.
+- `squad_failed_examples_requested_runs.json`, `incorrect_caliberated_first_200.json` — input datasets (gray-zone / failure-mode examples pulled from SQuAD and TriviaQA runs).
+- `output_heatmaps_triviaqa/`, `output_heatmaps_squad/` — generated heatmaps and execution summaries for each dataset, including the results above.
 
 ## Requirements
 
@@ -25,7 +64,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Edit the following variables (lines 43–46) if needed:
+Edit the following variables (lines 43-46) if needed:
 
 ```python
 NLI_MODEL_ID = "cross-encoder/nli-deberta-v3-large"
@@ -118,24 +157,6 @@ This directory contains:
 | **Alternative generation** | `temperature=0.9`, `top_p=0.9` |
 | **NLI device** | `cpu` in `CrossEncoder(...)` |
 
-## What the pipeline does
-
-1. **Generation:** Uses the dataset prediction as the main answer and samples several alternative answers from Gemini with different decoding randomness.
-2. **Global Eval:** Evaluates the main answer against the gold standard using an LLM-as-a-judge setup inspired by Prometheus, producing a score from 1 to 5.
-3. **Short-answer normalization:** Expands very short answers into a fuller form such as *The answer is ...* before downstream processing, because short spans are handled less reliably by the NLI stage.
-4. **Segmentation:** Splits the main answer into sentences with NLTK and extracts atomic facts from each sentence via few-shot prompting (FActScore-style).
-5. **Filtering:** Scores fact relevance to the question using the LLM, which returns a JSON boolean array to filter out conversational filler and keep only meaningful facts.
-6. **Deduplication:** Removes near-duplicate facts using the NLI cross-encoder and an entailment threshold.
-7. **Local Eval:** Evaluates each relevant fact against the gold answer using both:
-   - An LLM-based fact judge
-   - The local NLI cross-encoder
-8. **Support Matrix:** Builds NLI support matrices between main-answer facts and facts extracted from each alternative answer.
-9. **Matching:** Applies `scipy.optimize.linear_sum_assignment` (Hungarian algorithm) to compute optimal one-to-one matches between main facts and alternative facts.
-10. **Aggregation:** Computes support scores for each fact and aggregates them into sentence-level support scores.
-11. **Visualization:** Writes HTML heatmaps with sentence coloring, per-fact support, relevance labels, and expandable NLI matrices.
-12. **Calibration:** Computes optimal classification thresholds with Precision-Recall curves using Prometheus >= 4 as the positive target.
-13. **Benchmarking:** Computes correlation statistics between NLI support and Prometheus scores, and summarizes all processed examples in a final report.
-
 ## Implementation details and fallback behavior
 
 ### Answer preprocessing
@@ -164,38 +185,12 @@ The retry loop uses exponential backoff and raises an error only after the maxim
 ### Token accounting
 The script tracks token usage from the Vertex response metadata using `usageMetadata.totalTokenCount`. These values are then reported in the final execution summary.
 
-## Output
-
-### Individual Heatmaps
-
-Each heatmap includes:
-- Sentence-level colors based on support scores across sampled answers.
-- Color saturation tied to the fraction of relevant facts per sentence.
-- Atomic facts with per-fact support scores.
-- `[not relevant]` labels for facts filtered as irrelevant.
-- Gold alignment labels such as Match, Contradiction, or Neutral.
-- Expandable NLI fact matrices for each alternative answer.
-- A section showing the main response and all generated alternatives.
-
-Empty questions produce a bypass HTML page explaining why the item was skipped and forcing scores to `0.0`.
-
-### Execution Summary (`execution_summary.html`)
-
-The final summary contains:
-- Total token usage and total processing time.
-- A dynamically generated Precision-Recall curve plot.
-- Calibrated threshold(s) based on Prometheus >= 4.
-- Spearman correlation between the NLI Support Score and the Prometheus score.
-- Pearson correlation between the NLI Support Score and the Prometheus score.
-- NLI Support Accuracy computed from the calibrated threshold.
-- A table of all processed queries with report links and pass/fail alignment highlights.
-
 ## Limitations
 
-While HEAT provides granular visualization of answer stability, the underlying methodology has several known structural limitations:
+HEAT's agreement numbers above are measured against an LLM judge, not human-verified ground truth — they show how well the pipeline's black-box signal tracks a Prometheus-style judge, not objective factual accuracy. Beyond that, the underlying methodology has several known structural limitations:
 
-* **Confidently Repeated Errors (The Semantic Entropy Problem):** The pipeline measures internal consistency, not objective truth. If the model is wrong in a highly stable way—meaning all alternative samples confidently repeat the exact same incorrect answer—the pipeline will assign a high support score (green) and fail to detect the hallucination. 
-* **Broad Answer Spaces & Multiple Plausible Answers:** The method struggles when a question admits multiple valid framings or non-canonical answers. In such cases, the alternative samples may legitimately diverge into different topics (e.g., citing "progressive taxation" vs. "social safety nets" for an economic policy question). Low agreement here does not necessarily mean the model is hallucinating.
-* **Brittleness to Surface Form Variations:** Near-correct answers can be heavily penalized if alternative samples drift toward aliases, different naming conventions, or near-miss entity references (e.g., "The Joe Strummer Foundation" vs. "Strummerville", or "halfpenny" vs. "new halfpenny"). The support mechanism is brittle to these variations, causing the score to collapse even if the core fact is acceptable.
-* **Underspecified Prompts:** Questions that are too context-poor (e.g., "Who presided over the assembly?") force the model to explore vastly different interpretations across its sampled alternatives. This prompt-ambiguity produces unstable local evidence, rendering the heatmap less diagnostically useful.
-* **Dataset Sensitivity:** Pipeline performance is highly dependent on dataset characteristics. It performs well on datasets with canonical, factoid answers (like TriviaQA), but accuracy and correlation metrics drop substantially on highly contextual datasets (like SQuAD) where answers are more sensitive to paraphrase, abstraction level, and discourse framing. Performance is further penalized by severe class imbalance as the method transfers less cleanly to datasets with skewed distributions (e.g., in the SQuAD subset, 83% of the answers were classified as contradictory by the Prometheus Score).
+* **Confidently repeated errors (the semantic entropy blind spot):** The pipeline measures internal consistency, not objective truth. If the model is wrong in a highly stable way — all sampled alternatives confidently repeat the same incorrect answer — the pipeline will assign a high support score (green) and fail to flag the hallucination.
+* **Broad answer spaces & multiple valid answers:** The method struggles when a question admits multiple valid framings or non-canonical answers. Sampled alternatives may legitimately diverge into different but equally correct topics (e.g., citing "progressive taxation" vs. "social safety nets" for an economic policy question). Low cross-sample agreement here does not necessarily mean the model is hallucinating.
+* **Brittleness to surface-form variation / answer aliasing:** Near-correct answers can be heavily penalized if alternatives drift toward aliases, different naming conventions, or near-miss entity references (e.g., "The Joe Strummer Foundation" vs. "Strummerville", or "halfpenny" vs. "new halfpenny"). The NLI support signal is brittle to these variations and can collapse even when the core fact is acceptable.
+* **Underspecified prompts:** Context-poor questions (e.g., "Who presided over the assembly?") force the model to explore very different interpretations across samples. This prompt ambiguity produces unstable local evidence, making the heatmap less diagnostically useful.
+* **Dataset sensitivity:** Performance is highly dependent on dataset characteristics. It performs well on datasets with canonical, factoid answers (TriviaQA), but correlation and agreement drop on highly contextual datasets (SQuAD) where answers are more sensitive to paraphrase, abstraction level, and discourse framing. Severe class imbalance in the gold labels (as in the SQuAD subset here) further limits how informative agreement/correlation metrics are.
