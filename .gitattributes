@@ -1,0 +1,4 @@
+# Generated heatmap outputs — exclude from GitHub language stats so the repo
+# is classified by its actual source (visualize.py, Python) rather than the
+# hundreds of generated HTML artifacts.
+output_heatmaps_*/** linguist-documentation
